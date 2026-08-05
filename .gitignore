@@ -1,0 +1,16 @@
+﻿# --- .NET / Backend (Kutuphane) ---
+**/bin/
+**/obj/
+.vs/
+*.user
+appsettings.Development.json
+
+# --- Angular / Frontend (LibraryFrontend) ---
+LibraryFrontend/node_modules/
+LibraryFrontend/.angular/
+LibraryFrontend/dist/
+LibraryFrontend/.vscode/
+
+# --- Genel ---
+.DS_Store
+*.log

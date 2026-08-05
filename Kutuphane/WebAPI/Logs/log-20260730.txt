@@ -1,0 +1,626 @@
+2026-07-30 16:24:10.800 +03:00 [INF] User profile is available. Using 'C:\Users\Yiğit\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-07-30 16:24:10.859 +03:00 [INF] Kafka tabanlı stok takip arka plan servisi çalışmaya başladı.
+2026-07-30 16:24:10.888 +03:00 [WRN] The WebRootPath was not found: C:\Users\Yiğit\Desktop\Kutuphane\WebAPI\wwwroot. Static files may be unavailable.
+2026-07-30 16:24:10.985 +03:00 [INF] Now listening on: https://localhost:7027
+2026-07-30 16:24:10.987 +03:00 [INF] Now listening on: http://localhost:5219
+2026-07-30 16:24:11.075 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-30 16:24:11.088 +03:00 [INF] Hosting environment: Development
+2026-07-30 16:24:11.090 +03:00 [INF] Content root path: C:\Users\Yiğit\Desktop\Kutuphane\WebAPI
+2026-07-30 16:24:12.793 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/swagger/index.html - null null
+2026-07-30 16:24:12.916 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /swagger/index.html
+2026-07-30 16:24:13.014 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (100ms): GET /swagger/index.html | Status: 200
+2026-07-30 16:24:13.022 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/_vs/browserLink - null null
+2026-07-30 16:24:13.022 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/_framework/aspnetcore-browser-refresh.js - null null
+2026-07-30 16:24:13.022 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/swagger/index.html - 200 null text/html;charset=utf-8 239.4392ms
+2026-07-30 16:24:13.035 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/_framework/aspnetcore-browser-refresh.js - 200 13748 application/javascript; charset=utf-8 13.4627ms
+2026-07-30 16:24:13.070 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/_vs/browserLink - 200 null text/javascript; charset=UTF-8 49.1169ms
+2026-07-30 16:24:13.094 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/swagger/v1/swagger.json - null null
+2026-07-30 16:24:13.098 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /swagger/v1/swagger.json
+2026-07-30 16:24:13.117 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (19ms): GET /swagger/v1/swagger.json | Status: 200
+2026-07-30 16:24:13.122 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 28.7573ms
+2026-07-30 16:24:18.124 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/api/auth/login - null null
+2026-07-30 16:24:18.136 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:18.141 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/api/auth/login - 204 null null 17.586ms
+2026-07-30 16:24:18.143 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/api/auth/login - application/json 55
+2026-07-30 16:24:18.169 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:18.171 +03:00 [INF] [HTTP REQ] 🚀 Başladı: POST /api/auth/login
+2026-07-30 16:24:18.272 +03:00 [INF] Executing endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 16:24:18.293 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(UserForLoginDto) on controller AuthController (WebAPI).
+2026-07-30 16:24:18.985 +03:00 [WRN] No store type was specified for the decimal property 'UnitPrice' on entity type 'Purchase'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-07-30 16:24:19.733 +03:00 [INF] Executed DbCommand (37ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[Email], [u].[PasswordHash], [u].[PasswordSalt], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2026-07-30 16:24:19.847 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:24:19.857 +03:00 [INF] Executed action AuthController.Login (WebAPI) in 1559.373ms
+2026-07-30 16:24:19.860 +03:00 [INF] Executed endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 16:24:19.861 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (1689ms): POST /api/auth/login | Status: 200
+2026-07-30 16:24:19.870 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/api/auth/login - 200 null application/json; charset=utf-8 1726.9714ms
+2026-07-30 16:24:19.874 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - null null
+2026-07-30 16:24:19.878 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:19.879 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - 204 null null 5.1154ms
+2026-07-30 16:24:19.880 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - null null
+2026-07-30 16:24:19.885 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - null 0
+2026-07-30 16:24:19.880 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/books/getallBooks - null null
+2026-07-30 16:24:19.887 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:19.890 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:19.893 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:19.893 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /api/Categories/getallCategories
+2026-07-30 16:24:19.894 +03:00 [INF] [HTTP REQ] 🚀 Başladı: POST /stockHub/negotiate
+2026-07-30 16:24:19.895 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /api/books/getallBooks
+2026-07-30 16:24:19.898 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:24:19.902 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:24:19.905 +03:00 [INF] Route matched with {action = "GetAll", controller = "Categories"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.CategoriesController (WebAPI).
+2026-07-30 16:24:19.906 +03:00 [INF] Route matched with {action = "GetAll", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 16:24:19.906 +03:00 [INF] Executing endpoint '/stockHub/negotiate'
+2026-07-30 16:24:19.917 +03:00 [INF] Executed endpoint '/stockHub/negotiate'
+2026-07-30 16:24:19.919 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (25ms): POST /stockHub/negotiate | Status: 200
+2026-07-30 16:24:19.921 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - 200 316 application/json 35.8923ms
+2026-07-30 16:24:19.926 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7027/stockHub?id=r3TtinoulGZNlvpVqThEAg - null null
+2026-07-30 16:24:19.929 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:19.932 +03:00 [INF] [HTTP REQ] 🚀 Başladı: CONNECT /stockHub
+2026-07-30 16:24:19.934 +03:00 [INF] Executing endpoint '/stockHub'
+2026-07-30 16:24:19.937 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Name]
+FROM [Categories] AS [c]
+2026-07-30 16:24:19.949 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+2026-07-30 16:24:19.953 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Category, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:24:19.978 +03:00 [INF] Executed action WebAPI.Controllers.CategoriesController.GetAll (WebAPI) in 70.4398ms
+2026-07-30 16:24:19.980 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:24:19.981 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (88ms): GET /api/Categories/getallCategories | Status: 200
+2026-07-30 16:24:19.984 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - 200 null application/json; charset=utf-8 103.6646ms
+2026-07-30 16:24:20.072 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.DTOs.BookDetailDto, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:24:20.106 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.GetAll (WebAPI) in 196.9938ms
+2026-07-30 16:24:20.108 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:24:20.110 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (215ms): GET /api/books/getallBooks | Status: 200
+2026-07-30 16:24:20.112 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/books/getallBooks - 200 null application/json; charset=utf-8 232.4303ms
+2026-07-30 16:24:22.391 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/students/getallStudent - null null
+2026-07-30 16:24:22.392 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/chathub/negotiate?negotiateVersion=1 - null null
+2026-07-30 16:24:22.397 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:22.401 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:22.402 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /api/students/getallStudent
+2026-07-30 16:24:22.404 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/chathub/negotiate?negotiateVersion=1 - 204 null null 13.1116ms
+2026-07-30 16:24:22.409 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/chathub/negotiate?negotiateVersion=1 - null 0
+2026-07-30 16:24:22.412 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.StudentsController.GetAll (WebAPI)'
+2026-07-30 16:24:22.432 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:22.439 +03:00 [INF] [HTTP REQ] 🚀 Başladı: POST /chathub/negotiate
+2026-07-30 16:24:22.440 +03:00 [INF] Route matched with {action = "GetAll", controller = "Students"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.StudentsController (WebAPI).
+2026-07-30 16:24:22.527 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[Email], [s].[FirstName], [s].[LastName], [s].[RegistrationDate], [s].[UserId]
+FROM [Students] AS [s]
+2026-07-30 16:24:22.572 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Student, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:24:22.602 +03:00 [INF] Executed action WebAPI.Controllers.StudentsController.GetAll (WebAPI) in 152.6157ms
+2026-07-30 16:24:22.618 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.StudentsController.GetAll (WebAPI)'
+2026-07-30 16:24:22.627 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (224ms): GET /api/students/getallStudent | Status: 200
+2026-07-30 16:24:22.629 +03:00 [INF] Executing endpoint '/chathub/negotiate'
+2026-07-30 16:24:22.631 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/students/getallStudent - 200 null application/json; charset=utf-8 240.447ms
+2026-07-30 16:24:22.633 +03:00 [INF] Executed endpoint '/chathub/negotiate'
+2026-07-30 16:24:22.639 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (200ms): POST /chathub/negotiate | Status: 200
+2026-07-30 16:24:22.641 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/chathub/negotiate?negotiateVersion=1 - 200 316 application/json 233.6406ms
+2026-07-30 16:24:22.646 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7027/chathub?id=Psp3qsUqx5gyFR41scqEjw&access_token=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxIiwiZW1haWwiOiJ5aWdpdC5kaWtiYXM3QGdtYWlsLmNvbSIsInJvbGUiOiJBZG1pbiIsIm5iZiI6MTc4NTQxNzg1OSwiZXhwIjoxNzg1NTA0MjU5LCJpYXQiOjE3ODU0MTc4NTksImlzcyI6Ikt1dHVwaGFuZUFwaSIsImF1ZCI6Ikt1dHVwaGFuZUFwaSJ9.wjkyV9hjvnG_EegVLR_2DLk15aHGzZwGyE9cdHAhyqHQCU_4LhJhczbO9SrXQfONaxwfILTrBAyAvTvlWE0EAQ - null null
+2026-07-30 16:24:22.660 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:22.670 +03:00 [INF] [HTTP REQ] 🚀 Başladı: CONNECT /chathub
+2026-07-30 16:24:22.674 +03:00 [INF] Executing endpoint '/chathub'
+2026-07-30 16:24:23.734 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/messages/history?user1=yigit.dikbas7@gmail.com&user2=berat.dikbas@hotmail.com - null null
+2026-07-30 16:24:23.740 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:24:23.741 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /api/messages/history
+2026-07-30 16:24:23.743 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.MessagesController.GetMessageHistory (WebAPI)'
+2026-07-30 16:24:23.769 +03:00 [INF] Route matched with {action = "GetMessageHistory", controller = "Messages"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetMessageHistory(System.String, System.String) on controller WebAPI.Controllers.MessagesController (WebAPI).
+2026-07-30 16:24:23.822 +03:00 [INF] Executed DbCommand (18ms) [Parameters=[@__user1_0='?' (Size = 4000), @__user2_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT [m].[Id], [m].[MessageText], [m].[ReceiverEmail], [m].[SendDate], [m].[SenderEmail]
+FROM [Messages] AS [m]
+WHERE ([m].[SenderEmail] = @__user1_0 AND [m].[ReceiverEmail] = @__user2_1) OR ([m].[SenderEmail] = @__user2_1 AND [m].[ReceiverEmail] = @__user1_0)
+2026-07-30 16:24:23.858 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Message, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-07-30 16:24:23.870 +03:00 [INF] Executed action WebAPI.Controllers.MessagesController.GetMessageHistory (WebAPI) in 95.7097ms
+2026-07-30 16:24:23.876 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.MessagesController.GetMessageHistory (WebAPI)'
+2026-07-30 16:24:23.879 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (137ms): GET /api/messages/history | Status: 200
+2026-07-30 16:24:23.883 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/messages/history?user1=yigit.dikbas7@gmail.com&user2=berat.dikbas@hotmail.com - 200 null application/json; charset=utf-8 149.2595ms
+2026-07-30 16:25:09.911 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/messages/history?user1=yigit.dikbas7@gmail.com&user2=berat.dikbas@hotmail.com - null null
+2026-07-30 16:25:09.918 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:25:09.920 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /api/messages/history
+2026-07-30 16:25:09.922 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.MessagesController.GetMessageHistory (WebAPI)'
+2026-07-30 16:25:09.925 +03:00 [INF] Route matched with {action = "GetMessageHistory", controller = "Messages"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetMessageHistory(System.String, System.String) on controller WebAPI.Controllers.MessagesController (WebAPI).
+2026-07-30 16:25:09.942 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[@__user1_0='?' (Size = 4000), @__user2_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT [m].[Id], [m].[MessageText], [m].[ReceiverEmail], [m].[SendDate], [m].[SenderEmail]
+FROM [Messages] AS [m]
+WHERE ([m].[SenderEmail] = @__user1_0 AND [m].[ReceiverEmail] = @__user2_1) OR ([m].[SenderEmail] = @__user2_1 AND [m].[ReceiverEmail] = @__user1_0)
+2026-07-30 16:25:09.948 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Message, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-07-30 16:25:09.951 +03:00 [INF] Executed action WebAPI.Controllers.MessagesController.GetMessageHistory (WebAPI) in 22.789ms
+2026-07-30 16:25:09.955 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.MessagesController.GetMessageHistory (WebAPI)'
+2026-07-30 16:25:09.959 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (39ms): GET /api/messages/history | Status: 200
+2026-07-30 16:25:09.966 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/messages/history?user1=yigit.dikbas7@gmail.com&user2=berat.dikbas@hotmail.com - 200 null application/json; charset=utf-8 55.1949ms
+2026-07-30 16:25:12.037 +03:00 [INF] Executed DbCommand (27ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (Size = 4000), @p2='?' (DbType = DateTime2), @p3='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Messages] ([MessageText], [ReceiverEmail], [SendDate], [SenderEmail])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3);
+2026-07-30 16:31:34.033 +03:00 [INF] User profile is available. Using 'C:\Users\Yiğit\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-07-30 16:31:34.085 +03:00 [INF] Kafka tabanlı stok takip arka plan servisi çalışmaya başladı.
+2026-07-30 16:31:34.108 +03:00 [WRN] The WebRootPath was not found: C:\Users\Yiğit\Desktop\Kutuphane\WebAPI\wwwroot. Static files may be unavailable.
+2026-07-30 16:31:34.189 +03:00 [INF] Now listening on: https://localhost:7027
+2026-07-30 16:31:34.193 +03:00 [INF] Now listening on: http://localhost:5219
+2026-07-30 16:31:34.250 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-30 16:31:34.253 +03:00 [INF] Hosting environment: Development
+2026-07-30 16:31:34.254 +03:00 [INF] Content root path: C:\Users\Yiğit\Desktop\Kutuphane\WebAPI
+2026-07-30 16:31:34.992 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/swagger/index.html - null null
+2026-07-30 16:31:35.073 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /swagger/index.html
+2026-07-30 16:31:35.131 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (58ms): GET /swagger/index.html | Status: 200
+2026-07-30 16:31:35.137 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/swagger/index.html - 200 null text/html;charset=utf-8 149.6484ms
+2026-07-30 16:31:35.141 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/_vs/browserLink - null null
+2026-07-30 16:31:35.141 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/_framework/aspnetcore-browser-refresh.js - null null
+2026-07-30 16:31:35.154 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/_framework/aspnetcore-browser-refresh.js - 200 13748 application/javascript; charset=utf-8 13.7424ms
+2026-07-30 16:31:35.180 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/_vs/browserLink - 200 null text/javascript; charset=UTF-8 39.1701ms
+2026-07-30 16:31:35.203 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/swagger/v1/swagger.json - null null
+2026-07-30 16:31:35.208 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /swagger/v1/swagger.json
+2026-07-30 16:31:35.218 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (9ms): GET /swagger/v1/swagger.json | Status: 200
+2026-07-30 16:31:35.219 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 16.5888ms
+2026-07-30 16:31:40.523 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/api/auth/login - null null
+2026-07-30 16:31:40.534 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:31:40.538 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/api/auth/login - 204 null null 15.5323ms
+2026-07-30 16:31:40.540 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/api/auth/login - application/json 55
+2026-07-30 16:31:40.549 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:31:40.552 +03:00 [INF] [HTTP REQ] 🚀 Başladı: POST /api/auth/login
+2026-07-30 16:31:40.625 +03:00 [INF] Executing endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 16:31:40.643 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(UserForLoginDto) on controller AuthController (WebAPI).
+2026-07-30 16:31:41.412 +03:00 [WRN] No store type was specified for the decimal property 'UnitPrice' on entity type 'Purchase'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-07-30 16:31:42.050 +03:00 [INF] Executed DbCommand (54ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[Email], [u].[PasswordHash], [u].[PasswordSalt], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2026-07-30 16:31:42.171 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:31:42.183 +03:00 [INF] Executed action AuthController.Login (WebAPI) in 1534.4403ms
+2026-07-30 16:31:42.185 +03:00 [INF] Executed endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 16:31:42.186 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (1634ms): POST /api/auth/login | Status: 200
+2026-07-30 16:31:42.198 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/api/auth/login - 200 null application/json; charset=utf-8 1658.1095ms
+2026-07-30 16:31:42.214 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - null null
+2026-07-30 16:31:42.218 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:31:42.219 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - 204 null null 5.1593ms
+2026-07-30 16:31:42.226 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - null 0
+2026-07-30 16:31:42.230 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:31:42.231 +03:00 [INF] [HTTP REQ] 🚀 Başladı: POST /stockHub/negotiate
+2026-07-30 16:31:42.235 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/books/getallBooks - null null
+2026-07-30 16:31:42.237 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - null null
+2026-07-30 16:31:42.239 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:31:42.240 +03:00 [INF] Executing endpoint '/stockHub/negotiate'
+2026-07-30 16:31:42.242 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:31:42.243 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /api/books/getallBooks
+2026-07-30 16:31:42.244 +03:00 [INF] [HTTP REQ] 🚀 Başladı: GET /api/Categories/getallCategories
+2026-07-30 16:31:42.247 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:31:42.247 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:31:42.250 +03:00 [INF] Route matched with {action = "GetAll", controller = "Categories"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.CategoriesController (WebAPI).
+2026-07-30 16:31:42.250 +03:00 [INF] Route matched with {action = "GetAll", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 16:31:42.250 +03:00 [INF] Executed endpoint '/stockHub/negotiate'
+2026-07-30 16:31:42.255 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (24ms): POST /stockHub/negotiate | Status: 200
+2026-07-30 16:31:42.257 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - 200 316 application/json 31.3056ms
+2026-07-30 16:31:42.280 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7027/stockHub?id=okMDL94GMR74NI3QRD-utg - null null
+2026-07-30 16:31:42.283 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:31:42.284 +03:00 [INF] [HTTP REQ] 🚀 Başladı: CONNECT /stockHub
+2026-07-30 16:31:42.285 +03:00 [INF] Executing endpoint '/stockHub'
+2026-07-30 16:31:42.293 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+2026-07-30 16:31:42.294 +03:00 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Name]
+FROM [Categories] AS [c]
+2026-07-30 16:31:42.311 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Category, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:31:42.334 +03:00 [INF] Executed action WebAPI.Controllers.CategoriesController.GetAll (WebAPI) in 81.5345ms
+2026-07-30 16:31:42.335 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:31:42.337 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (92ms): GET /api/Categories/getallCategories | Status: 200
+2026-07-30 16:31:42.339 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - 200 null application/json; charset=utf-8 102.1126ms
+2026-07-30 16:31:42.408 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.DTOs.BookDetailDto, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:31:42.460 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.GetAll (WebAPI) in 205.5122ms
+2026-07-30 16:31:42.462 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:31:42.464 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (221ms): GET /api/books/getallBooks | Status: 200
+2026-07-30 16:31:42.466 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/books/getallBooks - 200 null application/json; charset=utf-8 231.2602ms
+2026-07-30 16:33:49.726 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/api/books/updateBooks - null null
+2026-07-30 16:33:49.732 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:33:49.734 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/api/books/updateBooks - 204 null null 8.0456ms
+2026-07-30 16:33:49.737 +03:00 [INF] Request starting HTTP/2 PUT https://localhost:7027/api/books/updateBooks - application/json 175151
+2026-07-30 16:33:49.746 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:33:49.748 +03:00 [INF] [HTTP REQ] 🚀 Başladı: PUT /api/books/updateBooks
+2026-07-30 16:33:49.850 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.Update (WebAPI)'
+2026-07-30 16:33:49.853 +03:00 [INF] Route matched with {action = "Update", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Update(Core.DTOs.BookUpdateDto) on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 16:33:49.922 +03:00 [INF] Executed DbCommand (35ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+WHERE [b].[Id] = @__id_0
+2026-07-30 16:33:50.122 +03:00 [INF] Executed DbCommand (37ms) [Parameters=[@p7='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (Size = -1), @p4='?' (DbType = Boolean), @p5='?' (DbType = Int32), @p6='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Books] SET [Author] = @p0, [CategoryId] = @p1, [Description] = @p2, [ImageUrl] = @p3, [IsAvailable] = @p4, [Stock] = @p5, [Title] = @p6
+OUTPUT 1
+WHERE [Id] = @p7;
+2026-07-30 16:33:50.128 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.Result'.
+2026-07-30 16:33:50.131 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.Update (WebAPI) in 275.6005ms
+2026-07-30 16:33:50.132 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.Update (WebAPI)'
+2026-07-30 16:33:50.133 +03:00 [INF] [HTTP RES] ✅ Tamamlandı (385ms): PUT /api/books/updateBooks | Status: 200
+2026-07-30 16:33:50.135 +03:00 [INF] Request finished HTTP/2 PUT https://localhost:7027/api/books/updateBooks - 200 null application/json; charset=utf-8 398.213ms
+2026-07-30 16:34:52.164 +03:00 [INF] User profile is available. Using 'C:\Users\Yiğit\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-07-30 16:34:52.210 +03:00 [INF] Kafka tabanlı stok takip arka plan servisi çalışmaya başladı.
+2026-07-30 16:34:52.233 +03:00 [WRN] The WebRootPath was not found: C:\Users\Yiğit\Desktop\Kutuphane\WebAPI\wwwroot. Static files may be unavailable.
+2026-07-30 16:34:52.309 +03:00 [INF] Now listening on: https://localhost:7027
+2026-07-30 16:34:52.311 +03:00 [INF] Now listening on: http://localhost:5219
+2026-07-30 16:34:52.363 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-30 16:34:52.367 +03:00 [INF] Hosting environment: Development
+2026-07-30 16:34:52.369 +03:00 [INF] Content root path: C:\Users\Yiğit\Desktop\Kutuphane\WebAPI
+2026-07-30 16:34:53.240 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/swagger/index.html - null null
+2026-07-30 16:34:53.318 +03:00 [INF] [ÖZET] 🚀 GET isteği yapıldı: /swagger/index.html (Başladı)
+2026-07-30 16:34:53.378 +03:00 [INF] [ÖZET] ✅ GET isteği yapıldı: /swagger/index.html - Başarıyla Tamamlandı (60ms) | Durum: 200
+2026-07-30 16:34:53.385 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/swagger/index.html - 200 null text/html;charset=utf-8 150.5667ms
+2026-07-30 16:34:53.388 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/_vs/browserLink - null null
+2026-07-30 16:34:53.388 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/_framework/aspnetcore-browser-refresh.js - null null
+2026-07-30 16:34:53.405 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/_framework/aspnetcore-browser-refresh.js - 200 13748 application/javascript; charset=utf-8 17.7901ms
+2026-07-30 16:34:53.431 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/_vs/browserLink - 200 null text/javascript; charset=UTF-8 43.6545ms
+2026-07-30 16:34:53.453 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/swagger/v1/swagger.json - null null
+2026-07-30 16:34:53.458 +03:00 [INF] [ÖZET] 🚀 GET isteği yapıldı: /swagger/v1/swagger.json (Başladı)
+2026-07-30 16:34:53.468 +03:00 [INF] [ÖZET] ✅ GET isteği yapıldı: /swagger/v1/swagger.json - Başarıyla Tamamlandı (10ms) | Durum: 200
+2026-07-30 16:34:53.472 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 19.0756ms
+2026-07-30 16:34:56.588 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/api/auth/login - null null
+2026-07-30 16:34:56.600 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:34:56.608 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/api/auth/login - 204 null null 20.8809ms
+2026-07-30 16:34:56.614 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/api/auth/login - application/json 55
+2026-07-30 16:34:56.636 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:34:56.640 +03:00 [INF] [ÖZET] 🚀 Kullanıcı sisteme giriş yapmaya çalıştı (Başladı)
+2026-07-30 16:34:56.806 +03:00 [INF] Executing endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 16:34:56.829 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(UserForLoginDto) on controller AuthController (WebAPI).
+2026-07-30 16:34:57.889 +03:00 [WRN] No store type was specified for the decimal property 'UnitPrice' on entity type 'Purchase'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-07-30 16:34:58.586 +03:00 [INF] Executed DbCommand (61ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[Email], [u].[PasswordHash], [u].[PasswordSalt], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2026-07-30 16:34:58.681 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:34:58.693 +03:00 [INF] Executed action AuthController.Login (WebAPI) in 1856.7334ms
+2026-07-30 16:34:58.697 +03:00 [INF] Executed endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 16:34:58.700 +03:00 [INF] [ÖZET] ✅ Kullanıcı sisteme giriş yapmaya çalıştı - Başarıyla Tamamlandı (2060ms) | Durum: 200
+2026-07-30 16:34:58.719 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - null null
+2026-07-30 16:34:58.719 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/api/auth/login - 200 null application/json; charset=utf-8 2106.9283ms
+2026-07-30 16:34:58.724 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:34:58.726 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/books/getallBooks - null null
+2026-07-30 16:34:58.730 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - 204 null null 11.2632ms
+2026-07-30 16:34:58.744 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - null 0
+2026-07-30 16:34:58.737 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:34:58.726 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - null null
+2026-07-30 16:34:58.753 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:34:58.755 +03:00 [INF] [ÖZET] 🚀 Tüm kitaplar listelendi (Başladı)
+2026-07-30 16:34:58.758 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:34:58.759 +03:00 [INF] [ÖZET] 🚀 Canlı stok bağlantısı (SignalR) (Başladı)
+2026-07-30 16:34:58.762 +03:00 [INF] [ÖZET] 🚀 Kategori listesi getirildi (Başladı)
+2026-07-30 16:34:58.762 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:34:58.764 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:34:58.767 +03:00 [INF] Route matched with {action = "GetAll", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 16:34:58.768 +03:00 [INF] Route matched with {action = "GetAll", controller = "Categories"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.CategoriesController (WebAPI).
+2026-07-30 16:34:58.769 +03:00 [INF] Executing endpoint '/stockHub/negotiate'
+2026-07-30 16:34:58.782 +03:00 [INF] Executed endpoint '/stockHub/negotiate'
+2026-07-30 16:34:58.783 +03:00 [INF] [ÖZET] ✅ Canlı stok bağlantısı (SignalR) - Başarıyla Tamamlandı (24ms) | Durum: 200
+2026-07-30 16:34:58.785 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - 200 316 application/json 41.2742ms
+2026-07-30 16:34:58.787 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7027/stockHub?id=MVny2JAFeM9bu2_ggsRQfQ - null null
+2026-07-30 16:34:58.791 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:34:58.792 +03:00 [INF] [ÖZET] 🚀 Canlı stok bağlantısı (SignalR) (Başladı)
+2026-07-30 16:34:58.793 +03:00 [INF] Executing endpoint '/stockHub'
+2026-07-30 16:34:58.830 +03:00 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+2026-07-30 16:34:58.830 +03:00 [INF] Executed DbCommand (38ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Name]
+FROM [Categories] AS [c]
+2026-07-30 16:34:58.874 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Category, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:34:58.891 +03:00 [INF] Executed action WebAPI.Controllers.CategoriesController.GetAll (WebAPI) in 119.8929ms
+2026-07-30 16:34:58.894 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:34:58.895 +03:00 [INF] [ÖZET] ✅ Kategori listesi getirildi - Başarıyla Tamamlandı (133ms) | Durum: 200
+2026-07-30 16:34:58.897 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - 200 null application/json; charset=utf-8 171.6955ms
+2026-07-30 16:34:58.971 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.DTOs.BookDetailDto, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:34:59.003 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.GetAll (WebAPI) in 233.7815ms
+2026-07-30 16:34:59.006 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:34:59.008 +03:00 [INF] [ÖZET] ✅ Tüm kitaplar listelendi - Başarıyla Tamamlandı (253ms) | Durum: 200
+2026-07-30 16:34:59.009 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/books/getallBooks - 200 null application/json; charset=utf-8 284.3606ms
+2026-07-30 16:36:15.203 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/api/auth/login - null null
+2026-07-30 16:36:15.206 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:36:15.207 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/api/auth/login - 204 null null 4.2398ms
+2026-07-30 16:36:15.209 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/api/auth/login - application/json 55
+2026-07-30 16:36:15.213 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:36:15.214 +03:00 [INF] [ÖZET] 🚀 Kullanıcı sisteme giriş yapmaya çalıştı (Başladı)
+2026-07-30 16:36:15.216 +03:00 [INF] Executing endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 16:36:15.217 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(UserForLoginDto) on controller AuthController (WebAPI).
+2026-07-30 16:36:15.250 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[Email], [u].[PasswordHash], [u].[PasswordSalt], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2026-07-30 16:36:15.254 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:36:15.257 +03:00 [INF] Executed action AuthController.Login (WebAPI) in 37.9712ms
+2026-07-30 16:36:15.261 +03:00 [INF] Executed endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 16:36:15.268 +03:00 [INF] [ÖZET] ✅ Kullanıcı sisteme giriş yapmaya çalıştı - Başarıyla Tamamlandı (53ms) | Durum: 200
+2026-07-30 16:36:15.272 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/api/auth/login - 200 null application/json; charset=utf-8 63.1623ms
+2026-07-30 16:36:15.284 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - null null
+2026-07-30 16:36:15.284 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/books/getallBooks - null null
+2026-07-30 16:36:15.289 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:36:15.294 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:36:15.295 +03:00 [INF] [ÖZET] 🚀 Kategori listesi getirildi (Başladı)
+2026-07-30 16:36:15.296 +03:00 [INF] [ÖZET] 🚀 Tüm kitaplar listelendi (Başladı)
+2026-07-30 16:36:15.297 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:36:15.298 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:36:15.300 +03:00 [INF] Route matched with {action = "GetAll", controller = "Categories"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.CategoriesController (WebAPI).
+2026-07-30 16:36:15.302 +03:00 [INF] Route matched with {action = "GetAll", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 16:36:15.315 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Name]
+FROM [Categories] AS [c]
+2026-07-30 16:36:15.318 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Category, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:36:15.319 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+2026-07-30 16:36:15.320 +03:00 [INF] Executed action WebAPI.Controllers.CategoriesController.GetAll (WebAPI) in 12.3626ms
+2026-07-30 16:36:15.322 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:36:15.325 +03:00 [INF] [ÖZET] ✅ Kategori listesi getirildi - Başarıyla Tamamlandı (29ms) | Durum: 200
+2026-07-30 16:36:15.327 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - 200 null application/json; charset=utf-8 44.0427ms
+2026-07-30 16:36:15.411 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.DTOs.BookDetailDto, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:36:15.430 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.GetAll (WebAPI) in 118.0101ms
+2026-07-30 16:36:15.431 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:36:15.432 +03:00 [INF] [ÖZET] ✅ Tüm kitaplar listelendi - Başarıyla Tamamlandı (136ms) | Durum: 200
+2026-07-30 16:36:15.434 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/books/getallBooks - 200 null application/json; charset=utf-8 151.1304ms
+2026-07-30 16:37:17.868 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/api/books/updateBooks - null null
+2026-07-30 16:37:17.874 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:17.875 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/api/books/updateBooks - 204 null null 8.1709ms
+2026-07-30 16:37:17.877 +03:00 [INF] Request starting HTTP/2 PUT https://localhost:7027/api/books/updateBooks - application/json 175150
+2026-07-30 16:37:17.886 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:17.887 +03:00 [INF] [ÖZET] 🚀 Kitap güncellendi (Başladı)
+2026-07-30 16:37:17.948 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.Update (WebAPI)'
+2026-07-30 16:37:17.952 +03:00 [INF] Route matched with {action = "Update", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Update(Core.DTOs.BookUpdateDto) on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 16:37:17.996 +03:00 [INF] Executed DbCommand (27ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+WHERE [b].[Id] = @__id_0
+2026-07-30 16:37:18.205 +03:00 [INF] Executed DbCommand (38ms) [Parameters=[@p7='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (Size = -1), @p4='?' (DbType = Boolean), @p5='?' (DbType = Int32), @p6='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Books] SET [Author] = @p0, [CategoryId] = @p1, [Description] = @p2, [ImageUrl] = @p3, [IsAvailable] = @p4, [Stock] = @p5, [Title] = @p6
+OUTPUT 1
+WHERE [Id] = @p7;
+2026-07-30 16:37:18.225 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.Result'.
+2026-07-30 16:37:18.235 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.Update (WebAPI) in 281.4428ms
+2026-07-30 16:37:18.240 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.Update (WebAPI)'
+2026-07-30 16:37:18.246 +03:00 [INF] [ÖZET] ✅ Kitap güncellendi - Başarıyla Tamamlandı (358ms) | Durum: 200
+2026-07-30 16:37:18.253 +03:00 [INF] Request finished HTTP/2 PUT https://localhost:7027/api/books/updateBooks - 200 null application/json; charset=utf-8 375.9393ms
+2026-07-30 16:37:22.207 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/students/getallStudent - null null
+2026-07-30 16:37:22.208 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/chathub/negotiate?negotiateVersion=1 - null null
+2026-07-30 16:37:22.212 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:22.214 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:22.215 +03:00 [INF] [ÖZET] 🚀 Öğrenci listesi görüntülendi (Başladı)
+2026-07-30 16:37:22.216 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/chathub/negotiate?negotiateVersion=1 - 204 null null 8.5674ms
+2026-07-30 16:37:22.218 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.StudentsController.GetAll (WebAPI)'
+2026-07-30 16:37:22.218 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/chathub/negotiate?negotiateVersion=1 - null 0
+2026-07-30 16:37:22.223 +03:00 [INF] Route matched with {action = "GetAll", controller = "Students"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.StudentsController (WebAPI).
+2026-07-30 16:37:22.224 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:22.226 +03:00 [INF] [ÖZET] 🚀 Canlı sohbet bağlantısı (SignalR) (Başladı)
+2026-07-30 16:37:22.229 +03:00 [INF] Executing endpoint '/chathub/negotiate'
+2026-07-30 16:37:22.231 +03:00 [INF] Executed endpoint '/chathub/negotiate'
+2026-07-30 16:37:22.232 +03:00 [INF] [ÖZET] ✅ Canlı sohbet bağlantısı (SignalR) - Başarıyla Tamamlandı (5ms) | Durum: 200
+2026-07-30 16:37:22.233 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/chathub/negotiate?negotiateVersion=1 - 200 316 application/json 15.3711ms
+2026-07-30 16:37:22.235 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7027/chathub?id=LdMIWLpz9LFusKcJJry7jA&access_token=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxIiwiZW1haWwiOiJ5aWdpdC5kaWtiYXM3QGdtYWlsLmNvbSIsInJvbGUiOiJBZG1pbiIsIm5iZiI6MTc4NTQxODU3NSwiZXhwIjoxNzg1NTA0OTc1LCJpYXQiOjE3ODU0MTg1NzUsImlzcyI6Ikt1dHVwaGFuZUFwaSIsImF1ZCI6Ikt1dHVwaGFuZUFwaSJ9.QAEX-e0EiQj4Mtk0kW3YB_bnX3QinIIA07_7pqvvaR1sGwovmV1zYzKogCvQ2gyMD9HT4AbIaoxNn80PWhyJ7Q - null null
+2026-07-30 16:37:22.239 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:22.240 +03:00 [INF] [ÖZET] 🚀 Canlı sohbet bağlantısı (SignalR) (Başladı)
+2026-07-30 16:37:22.242 +03:00 [INF] Executing endpoint '/chathub'
+2026-07-30 16:37:22.253 +03:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[Email], [s].[FirstName], [s].[LastName], [s].[RegistrationDate], [s].[UserId]
+FROM [Students] AS [s]
+2026-07-30 16:37:22.266 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Student, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:37:22.272 +03:00 [INF] Executed action WebAPI.Controllers.StudentsController.GetAll (WebAPI) in 46.294ms
+2026-07-30 16:37:22.273 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.StudentsController.GetAll (WebAPI)'
+2026-07-30 16:37:22.274 +03:00 [INF] [ÖZET] ✅ Öğrenci listesi görüntülendi - Başarıyla Tamamlandı (59ms) | Durum: 200
+2026-07-30 16:37:22.276 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/students/getallStudent - 200 null application/json; charset=utf-8 68.5282ms
+2026-07-30 16:37:23.632 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - null null
+2026-07-30 16:37:23.632 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/books/getallBooks - null null
+2026-07-30 16:37:23.637 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:23.641 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:23.643 +03:00 [INF] [ÖZET] 🚀 Kategori listesi getirildi (Başladı)
+2026-07-30 16:37:23.644 +03:00 [INF] [ÖZET] 🚀 Tüm kitaplar listelendi (Başladı)
+2026-07-30 16:37:23.646 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:37:23.648 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:37:23.650 +03:00 [INF] Route matched with {action = "GetAll", controller = "Categories"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.CategoriesController (WebAPI).
+2026-07-30 16:37:23.652 +03:00 [INF] Route matched with {action = "GetAll", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 16:37:23.659 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Name]
+FROM [Categories] AS [c]
+2026-07-30 16:37:23.663 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+2026-07-30 16:37:23.664 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Category, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:37:23.676 +03:00 [INF] Executed action WebAPI.Controllers.CategoriesController.GetAll (WebAPI) in 21.5109ms
+2026-07-30 16:37:23.684 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:37:23.688 +03:00 [INF] [ÖZET] ✅ Kategori listesi getirildi - Başarıyla Tamamlandı (45ms) | Durum: 200
+2026-07-30 16:37:23.695 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - 200 null application/json; charset=utf-8 62.9322ms
+2026-07-30 16:37:23.773 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.DTOs.BookDetailDto, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:37:23.797 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.GetAll (WebAPI) in 139.9818ms
+2026-07-30 16:37:23.799 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:37:23.801 +03:00 [INF] [ÖZET] ✅ Tüm kitaplar listelendi - Başarıyla Tamamlandı (156ms) | Durum: 200
+2026-07-30 16:37:23.803 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/books/getallBooks - 200 null application/json; charset=utf-8 171.6115ms
+2026-07-30 16:37:30.951 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/chathub/negotiate?negotiateVersion=1 - null null
+2026-07-30 16:37:30.951 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/students/getallStudent - null null
+2026-07-30 16:37:30.956 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:30.961 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:30.962 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/chathub/negotiate?negotiateVersion=1 - 204 null null 11.1978ms
+2026-07-30 16:37:30.963 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/chathub/negotiate?negotiateVersion=1 - null 0
+2026-07-30 16:37:30.963 +03:00 [INF] [ÖZET] 🚀 Öğrenci listesi görüntülendi (Başladı)
+2026-07-30 16:37:30.969 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:30.970 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.StudentsController.GetAll (WebAPI)'
+2026-07-30 16:37:30.971 +03:00 [INF] [ÖZET] 🚀 Canlı sohbet bağlantısı (SignalR) (Başladı)
+2026-07-30 16:37:30.972 +03:00 [INF] Route matched with {action = "GetAll", controller = "Students"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.StudentsController (WebAPI).
+2026-07-30 16:37:30.973 +03:00 [INF] Executing endpoint '/chathub/negotiate'
+2026-07-30 16:37:30.976 +03:00 [INF] Executed endpoint '/chathub/negotiate'
+2026-07-30 16:37:30.977 +03:00 [INF] [ÖZET] ✅ Canlı sohbet bağlantısı (SignalR) - Başarıyla Tamamlandı (6ms) | Durum: 200
+2026-07-30 16:37:30.977 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[Email], [s].[FirstName], [s].[LastName], [s].[RegistrationDate], [s].[UserId]
+FROM [Students] AS [s]
+2026-07-30 16:37:30.979 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/chathub/negotiate?negotiateVersion=1 - 200 316 application/json 15.3633ms
+2026-07-30 16:37:30.981 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7027/chathub?id=S_aA5qRVDcZ-i7QJxoaiXA&access_token=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxIiwiZW1haWwiOiJ5aWdpdC5kaWtiYXM3QGdtYWlsLmNvbSIsInJvbGUiOiJBZG1pbiIsIm5iZiI6MTc4NTQxODU3NSwiZXhwIjoxNzg1NTA0OTc1LCJpYXQiOjE3ODU0MTg1NzUsImlzcyI6Ikt1dHVwaGFuZUFwaSIsImF1ZCI6Ikt1dHVwaGFuZUFwaSJ9.QAEX-e0EiQj4Mtk0kW3YB_bnX3QinIIA07_7pqvvaR1sGwovmV1zYzKogCvQ2gyMD9HT4AbIaoxNn80PWhyJ7Q - null null
+2026-07-30 16:37:30.982 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Student, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:37:30.990 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:30.991 +03:00 [INF] Executed action WebAPI.Controllers.StudentsController.GetAll (WebAPI) in 16.9068ms
+2026-07-30 16:37:30.992 +03:00 [INF] [ÖZET] 🚀 Canlı sohbet bağlantısı (SignalR) (Başladı)
+2026-07-30 16:37:30.993 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.StudentsController.GetAll (WebAPI)'
+2026-07-30 16:37:30.994 +03:00 [INF] Executing endpoint '/chathub'
+2026-07-30 16:37:30.995 +03:00 [INF] [ÖZET] ✅ Öğrenci listesi görüntülendi - Başarıyla Tamamlandı (32ms) | Durum: 200
+2026-07-30 16:37:31.000 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/students/getallStudent - 200 null application/json; charset=utf-8 49.2718ms
+2026-07-30 16:37:31.949 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - null null
+2026-07-30 16:37:31.949 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/books/getallBooks - null null
+2026-07-30 16:37:31.955 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:31.959 +03:00 [INF] CORS policy execution successful.
+2026-07-30 16:37:31.960 +03:00 [INF] [ÖZET] 🚀 Kategori listesi getirildi (Başladı)
+2026-07-30 16:37:31.962 +03:00 [INF] [ÖZET] 🚀 Tüm kitaplar listelendi (Başladı)
+2026-07-30 16:37:31.964 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:37:31.966 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:37:31.967 +03:00 [INF] Route matched with {action = "GetAll", controller = "Categories"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.CategoriesController (WebAPI).
+2026-07-30 16:37:31.969 +03:00 [INF] Route matched with {action = "GetAll", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 16:37:31.975 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Name]
+FROM [Categories] AS [c]
+2026-07-30 16:37:31.979 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+2026-07-30 16:37:31.980 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Category, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:37:31.986 +03:00 [INF] Executed action WebAPI.Controllers.CategoriesController.GetAll (WebAPI) in 13.7553ms
+2026-07-30 16:37:31.988 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 16:37:31.990 +03:00 [INF] [ÖZET] ✅ Kategori listesi getirildi - Başarıyla Tamamlandı (29ms) | Durum: 200
+2026-07-30 16:37:31.993 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - 200 null application/json; charset=utf-8 45.0286ms
+2026-07-30 16:37:32.109 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.DTOs.BookDetailDto, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 16:37:32.127 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.GetAll (WebAPI) in 151.0802ms
+2026-07-30 16:37:32.128 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 16:37:32.130 +03:00 [INF] [ÖZET] ✅ Tüm kitaplar listelendi - Başarıyla Tamamlandı (167ms) | Durum: 200
+2026-07-30 16:37:32.131 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/books/getallBooks - 200 null application/json; charset=utf-8 183.1371ms
+2026-07-30 17:00:53.460 +03:00 [INF] User profile is available. Using 'C:\Users\Yiğit\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-07-30 17:00:53.502 +03:00 [INF] Kafka tabanlı stok takip arka plan servisi çalışmaya başladı.
+2026-07-30 17:00:53.527 +03:00 [WRN] The WebRootPath was not found: C:\Users\Yiğit\Desktop\Kutuphane\WebAPI\wwwroot. Static files may be unavailable.
+2026-07-30 17:00:53.602 +03:00 [INF] Now listening on: https://localhost:7027
+2026-07-30 17:00:53.603 +03:00 [INF] Now listening on: http://localhost:5219
+2026-07-30 17:00:53.662 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-30 17:00:53.664 +03:00 [INF] Hosting environment: Development
+2026-07-30 17:00:53.664 +03:00 [INF] Content root path: C:\Users\Yiğit\Desktop\Kutuphane\WebAPI
+2026-07-30 17:00:54.162 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/swagger/index.html - null null
+2026-07-30 17:00:54.244 +03:00 [INF] [ÖZET] 🚀 GET isteği yapıldı: /swagger/index.html (Başladı)
+2026-07-30 17:00:54.296 +03:00 [INF] [ÖZET] ✅ GET isteği yapıldı: /swagger/index.html - Başarıyla Tamamlandı (51ms) | Durum: 200
+2026-07-30 17:00:54.301 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/swagger/index.html - 200 null text/html;charset=utf-8 146.4956ms
+2026-07-30 17:00:54.304 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/_framework/aspnetcore-browser-refresh.js - null null
+2026-07-30 17:00:54.304 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/_vs/browserLink - null null
+2026-07-30 17:00:54.312 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/_framework/aspnetcore-browser-refresh.js - 200 13748 application/javascript; charset=utf-8 7.6061ms
+2026-07-30 17:00:54.340 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/_vs/browserLink - 200 null text/javascript; charset=UTF-8 36.3263ms
+2026-07-30 17:00:54.364 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/swagger/v1/swagger.json - null null
+2026-07-30 17:00:54.366 +03:00 [INF] [ÖZET] 🚀 GET isteği yapıldı: /swagger/v1/swagger.json (Başladı)
+2026-07-30 17:00:54.376 +03:00 [INF] [ÖZET] ✅ GET isteği yapıldı: /swagger/v1/swagger.json - Başarıyla Tamamlandı (10ms) | Durum: 200
+2026-07-30 17:00:54.378 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 14.832ms
+2026-07-30 17:01:04.098 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/api/auth/login - null null
+2026-07-30 17:01:04.112 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:04.117 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/api/auth/login - 204 null null 20.1966ms
+2026-07-30 17:01:04.120 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/api/auth/login - application/json 55
+2026-07-30 17:01:04.145 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:04.151 +03:00 [INF] [ÖZET] 🚀 Kullanıcı sisteme giriş yapmaya çalıştı (Başladı)
+2026-07-30 17:01:04.296 +03:00 [INF] Executing endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 17:01:04.319 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(UserForLoginDto) on controller AuthController (WebAPI).
+2026-07-30 17:01:05.063 +03:00 [WRN] No store type was specified for the decimal property 'UnitPrice' on entity type 'Purchase'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-07-30 17:01:05.742 +03:00 [INF] Executed DbCommand (43ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[Email], [u].[PasswordHash], [u].[PasswordSalt], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2026-07-30 17:01:05.844 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 17:01:05.855 +03:00 [INF] Executed action AuthController.Login (WebAPI) in 1529.7102ms
+2026-07-30 17:01:05.858 +03:00 [INF] Executed endpoint 'AuthController.Login (WebAPI)'
+2026-07-30 17:01:05.859 +03:00 [INF] [ÖZET] ✅ Kullanıcı sisteme giriş yapmaya çalıştı - Başarıyla Tamamlandı (1709ms) | Durum: 200
+2026-07-30 17:01:05.871 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/api/auth/login - 200 null application/json; charset=utf-8 1751.2014ms
+2026-07-30 17:01:05.876 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - null null
+2026-07-30 17:01:05.881 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:05.882 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - 204 null null 6.9169ms
+2026-07-30 17:01:05.889 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - null 0
+2026-07-30 17:01:05.893 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:05.894 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - null null
+2026-07-30 17:01:05.893 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/books/getallBooks - null null
+2026-07-30 17:01:05.895 +03:00 [INF] [ÖZET] 🚀 Canlı stok bağlantısı (SignalR) (Başladı)
+2026-07-30 17:01:05.900 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:05.904 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:05.906 +03:00 [INF] [ÖZET] 🚀 Kategori listesi getirildi (Başladı)
+2026-07-30 17:01:05.908 +03:00 [INF] [ÖZET] 🚀 Tüm kitaplar listelendi (Başladı)
+2026-07-30 17:01:05.910 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 17:01:05.911 +03:00 [INF] Executing endpoint '/stockHub/negotiate'
+2026-07-30 17:01:05.911 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 17:01:05.914 +03:00 [INF] Route matched with {action = "GetAll", controller = "Categories"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.CategoriesController (WebAPI).
+2026-07-30 17:01:05.916 +03:00 [INF] Route matched with {action = "GetAll", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 17:01:05.921 +03:00 [INF] Executed endpoint '/stockHub/negotiate'
+2026-07-30 17:01:05.923 +03:00 [INF] [ÖZET] ✅ Canlı stok bağlantısı (SignalR) - Başarıyla Tamamlandı (27ms) | Durum: 200
+2026-07-30 17:01:05.925 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/stockHub/negotiate?negotiateVersion=1 - 200 316 application/json 36.627ms
+2026-07-30 17:01:05.929 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7027/stockHub?id=exdCnd7aXOQF62eKGOfZag - null null
+2026-07-30 17:01:05.934 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:05.936 +03:00 [INF] [ÖZET] 🚀 Canlı stok bağlantısı (SignalR) (Başladı)
+2026-07-30 17:01:05.938 +03:00 [INF] Executing endpoint '/stockHub'
+2026-07-30 17:01:05.968 +03:00 [INF] Executed DbCommand (27ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Name]
+FROM [Categories] AS [c]
+2026-07-30 17:01:05.968 +03:00 [INF] Executed DbCommand (16ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+2026-07-30 17:01:05.985 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Category, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 17:01:06.003 +03:00 [INF] Executed action WebAPI.Controllers.CategoriesController.GetAll (WebAPI) in 84.2523ms
+2026-07-30 17:01:06.005 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 17:01:06.007 +03:00 [INF] [ÖZET] ✅ Kategori listesi getirildi - Başarıyla Tamamlandı (100ms) | Durum: 200
+2026-07-30 17:01:06.009 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - 200 null application/json; charset=utf-8 115.3176ms
+2026-07-30 17:01:06.099 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.DTOs.BookDetailDto, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 17:01:06.141 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.GetAll (WebAPI) in 219.942ms
+2026-07-30 17:01:06.144 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 17:01:06.147 +03:00 [INF] [ÖZET] ✅ Tüm kitaplar listelendi - Başarıyla Tamamlandı (239ms) | Durum: 200
+2026-07-30 17:01:06.151 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/books/getallBooks - 200 null application/json; charset=utf-8 257.2599ms
+2026-07-30 17:01:07.207 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - null null
+2026-07-30 17:01:07.216 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:07.218 +03:00 [INF] [ÖZET] 🚀 Kategori listesi getirildi (Başladı)
+2026-07-30 17:01:07.221 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 17:01:07.224 +03:00 [INF] Route matched with {action = "GetAll", controller = "Categories"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.CategoriesController (WebAPI).
+2026-07-30 17:01:07.251 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Name]
+FROM [Categories] AS [c]
+2026-07-30 17:01:07.255 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Category, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 17:01:07.257 +03:00 [INF] Executed action WebAPI.Controllers.CategoriesController.GetAll (WebAPI) in 26.4799ms
+2026-07-30 17:01:07.259 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 17:01:07.261 +03:00 [INF] [ÖZET] ✅ Kategori listesi getirildi - Başarıyla Tamamlandı (43ms) | Durum: 200
+2026-07-30 17:01:07.264 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - 200 null application/json; charset=utf-8 57.3097ms
+2026-07-30 17:01:27.734 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7027/api/books/addBooks - null null
+2026-07-30 17:01:27.743 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:27.747 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7027/api/books/addBooks - 204 null null 12.7103ms
+2026-07-30 17:01:27.749 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7027/api/books/addBooks - application/json 27217
+2026-07-30 17:01:27.763 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:27.766 +03:00 [INF] [ÖZET] 🚀 POST isteği yapıldı: /api/books/addBooks (Başladı)
+2026-07-30 17:01:27.840 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.Add (WebAPI)'
+2026-07-30 17:01:27.844 +03:00 [INF] Route matched with {action = "Add", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Add(Core.DTOs.BookCreateDto) on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 17:01:27.964 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (Size = -1), @p4='?' (DbType = Boolean), @p5='?' (DbType = Int32), @p6='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Books] ([Author], [CategoryId], [Description], [ImageUrl], [IsAvailable], [Stock], [Title])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+2026-07-30 17:01:28.025 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.Result'.
+2026-07-30 17:01:28.037 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.Add (WebAPI) in 190.6165ms
+2026-07-30 17:01:28.045 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.Add (WebAPI)'
+2026-07-30 17:01:28.051 +03:00 [INF] [ÖZET] ✅ POST isteği yapıldı: /api/books/addBooks - Başarıyla Tamamlandı (285ms) | Durum: 200
+2026-07-30 17:01:28.059 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7027/api/books/addBooks - 200 null application/json; charset=utf-8 309.3636ms
+2026-07-30 17:01:29.004 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - null null
+2026-07-30 17:01:29.004 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7027/api/books/getallBooks - null null
+2026-07-30 17:01:29.010 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:29.017 +03:00 [INF] CORS policy execution successful.
+2026-07-30 17:01:29.019 +03:00 [INF] [ÖZET] 🚀 Kategori listesi getirildi (Başladı)
+2026-07-30 17:01:29.021 +03:00 [INF] [ÖZET] 🚀 Tüm kitaplar listelendi (Başladı)
+2026-07-30 17:01:29.024 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 17:01:29.027 +03:00 [INF] Executing endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 17:01:29.029 +03:00 [INF] Route matched with {action = "GetAll", controller = "Categories"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.CategoriesController (WebAPI).
+2026-07-30 17:01:29.032 +03:00 [INF] Route matched with {action = "GetAll", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller WebAPI.Controllers.BooksController (WebAPI).
+2026-07-30 17:01:29.043 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Name]
+FROM [Categories] AS [c]
+2026-07-30 17:01:29.055 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [b].[Id], [b].[Author], [b].[CategoryId], [b].[Description], [b].[ImageUrl], [b].[IsAvailable], [b].[Stock], [b].[Title]
+FROM [Books] AS [b]
+2026-07-30 17:01:29.056 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.Entities.Category, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 17:01:29.074 +03:00 [INF] Executed action WebAPI.Controllers.CategoriesController.GetAll (WebAPI) in 36.6056ms
+2026-07-30 17:01:29.077 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.CategoriesController.GetAll (WebAPI)'
+2026-07-30 17:01:29.082 +03:00 [INF] [ÖZET] ✅ Kategori listesi getirildi - Başarıyla Tamamlandı (62ms) | Durum: 200
+2026-07-30 17:01:29.090 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/Categories/getallCategories - 200 null application/json; charset=utf-8 86.8227ms
+2026-07-30 17:01:29.144 +03:00 [INF] Executing OkObjectResult, writing value of type 'Core.Results.DataResult`1[[System.Collections.Generic.List`1[[Core.DTOs.BookDetailDto, Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-30 17:01:29.165 +03:00 [INF] Executed action WebAPI.Controllers.BooksController.GetAll (WebAPI) in 121.4492ms
+2026-07-30 17:01:29.167 +03:00 [INF] Executed endpoint 'WebAPI.Controllers.BooksController.GetAll (WebAPI)'
+2026-07-30 17:01:29.169 +03:00 [INF] [ÖZET] ✅ Tüm kitaplar listelendi - Başarıyla Tamamlandı (147ms) | Durum: 200
+2026-07-30 17:01:29.171 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7027/api/books/getallBooks - 200 null application/json; charset=utf-8 168.1782ms

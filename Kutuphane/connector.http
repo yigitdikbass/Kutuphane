@@ -1,0 +1,20 @@
+POST http://localhost:8083/connectors
+Content-Type: application/json
+
+{
+  "name": "sqlserver-book-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "tasks.max": "1",
+    "database.hostname": "host.docker.internal",
+    "database.port": "1433",
+    "database.user": "sa",
+    "database.password": "1234",
+    "database.names": "LibraryDb",
+    "topic.prefix": "YIGITDIKBAS",
+    "table.include.list": "dbo.Books",
+    "database.encrypt": "false",
+    "database.history.kafka.bootstrap.servers": "kafka:9092",
+    "database.history.kafka.topic.name": "schema-changes.books"
+  }
+}
