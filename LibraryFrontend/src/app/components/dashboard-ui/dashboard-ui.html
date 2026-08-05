@@ -1,0 +1,43 @@
+<div style="display: flex; height: 100vh; position: relative; overflow: hidden;">
+  <!-- Sol Sabit Menü -->
+  <y-sidebar></y-sidebar>
+
+  <!-- Sağ İçerik Alanı -->
+  <div style="flex-grow: 1; padding: 30px; background-color: #f1f5f9; overflow-y: auto; position: relative;">
+    
+    <!-- 🚨 KRİTİK STOK UYARI BANNER'I -->
+    <div *ngIf="stockAlertMessage" style="background-color: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); z-index: 1100;">
+      <div>
+        <strong>🚨 Kritik Stok Uyarısı:</strong> {{ stockAlertMessage }}
+      </div>
+      <button (click)="stockAlertMessage = ''" style="background: none; border: none; font-size: 18px; cursor: pointer; color: #b91c1c; font-weight: bold;">✕</button>
+    </div>
+
+    <!-- Alt Sayfalar ve Ana Sayfa Burada Açılır -->
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- 🤖 SAĞ ALT KÖŞEYE SABİTLENMİŞ ASİSTAN BOT WIDGET'I -->
+  <button (click)="toggleChat()" style="background: #4f46e5; color: white; border: none; padding: 12px 20px; border-radius: 50px; cursor: pointer; position: fixed; bottom: 20px; right: 20px; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-weight: bold; display: flex; align-items: center; gap: 8px;">
+    <span>🤖 Asistan</span>
+  </button>
+
+  <!-- Chat Penceresi -->
+  <div *ngIf="isChatOpen" style="position: fixed; bottom: 80px; right: 20px; width: 350px; height: 450px; background: white; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); display: flex; flex-direction: column; z-index: 1000; overflow: hidden;">
+    <div style="background: #4f46e5; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+      <span>Kütüphane Asistanı</span>
+      <button (click)="toggleChat()" style="background: none; border: none; color: white; cursor: pointer; font-size: 16px;">✕</button>
+    </div>
+
+    <div style="flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+      <div *ngFor="let msg of messages" [style.align-self]="msg.senderEmail === 'user' ? 'flex-end' : 'flex-start'" [style.background]="msg.senderEmail === 'user' ? '#e0e7ff' : '#f3f4f6'" style="padding: 8px 12px; border-radius: 8px; max-width: 80%; font-size: 14px;">
+        <b>{{ msg.senderEmail === 'user' ? 'Sen' : 'Bot' }}:</b> {{ msg.messageText }}
+      </div>
+    </div>
+
+    <div style="padding: 10px; border-top: 1px solid #e5e7eb; display: flex; gap: 8px;">
+      <input type="text" [(ngModel)]="newMessageText" (keyup.enter)="sendBotMessage()" placeholder="Bir şeyler yazın..." style="flex: 1; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; outline: none;"/>
+      <button (click)="sendBotMessage()" style="background: #4f46e5; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer;">Gönder</button>
+    </div>
+  </div>
+</div>

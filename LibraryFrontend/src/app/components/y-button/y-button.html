@@ -1,0 +1,8 @@
+<button 
+  [type]="type" 
+  [disabled]="disabled"
+  [style.background-color]="backgroundColor"
+  (click)="onClick.emit($event)" 
+  style="width: 100%; color: white; border: none; padding: 12px; border-radius: 4px; font-weight: bold; cursor: pointer; transition: opacity 0.2s;">
+  <ng-content></ng-content>
+</button>

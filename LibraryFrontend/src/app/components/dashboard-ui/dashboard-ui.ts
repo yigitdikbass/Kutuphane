@@ -1,0 +1,65 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterOutlet } from '@angular/router';
+import { YSidebarComponent } from '../y-sidebar/y-sidebar';
+import { FormsModule } from '@angular/forms';
+import { ChatService } from '../../services/chat.service';
+import { StockSignalRService } from '../../services/stock-signalr.service';
+import { Subscription } from 'rxjs';
+
+@Component({
+  selector: 'app-dashboard-ui',
+  standalone: true,
+  imports: [CommonModule, RouterOutlet, YSidebarComponent, FormsModule],
+  templateUrl: './dashboard-ui.html'
+})
+export class DashboardUiComponent implements OnInit, OnDestroy {
+  isChatOpen: boolean = false;
+  newMessageText: string = '';
+  messages: any[] = [
+    { senderEmail: 'LibraryBot', messageText: 'Merhaba! Ben kütüphane asistanınızım. Size hangi kitap veya yazar hakkında yardımcı olabilirim?' }
+  ];
+
+  stockAlertMessage: string = '';
+  private alertSubscription!: Subscription;
+
+  constructor(
+    private chatService: ChatService,
+    private stockSignalRService: StockSignalRService
+  ) {}
+
+  ngOnInit(): void {
+    this.stockSignalRService.startConnection();
+    this.alertSubscription = this.stockSignalRService.stockAlert$.subscribe((message: string) => {
+      this.stockAlertMessage = message;
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.alertSubscription) {
+      this.alertSubscription.unsubscribe();
+    }
+  }
+
+  toggleChat() {
+    this.isChatOpen = !this.isChatOpen;
+  }
+
+  sendBotMessage() {
+    if (!this.newMessageText.trim()) return;
+    const userQuestion = this.newMessageText;
+    this.messages.push({ senderEmail: 'user', messageText: userQuestion });
+    this.newMessageText = '';
+
+    this.chatService.askChatBot(userQuestion).subscribe({
+      next: (res) => {
+        if (res && res.success) {
+          this.messages.push({ senderEmail: 'LibraryBot', messageText: res.reply });
+        }
+      },
+      error: () => {
+        this.messages.push({ senderEmail: 'LibraryBot', messageText: 'Bağlantı sırasında bir hata oluştu.' });
+      }
+    });
+  }
+}

@@ -1,0 +1,125 @@
+<div style="padding: 30px; font-family: Arial, sans-serif; background-color: #f8fafc; min-height: 100vh;">
+  
+  <!-- Üst Alan: Başlık, Arama, Kategori ve Yeni Kitap Ekle Butonu -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; gap: 15px; flex-wrap: wrap;">
+    <h2 style="color: #1e293b; margin: 0;">Kitap Listesi</h2>
+    
+    <!-- Filtreleme ve Arama Alanı (Arama + Kategori Yan Yana) -->
+    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+      <!-- 🔍 Arama Çubuğu -->
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="searchTermChange.emit($event)" 
+        (input)="search.emit()" 
+        placeholder="Kitap veya yazar adı ara..." 
+        style="padding: 10px 15px; width: 250px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; background: white;">
+
+      <!-- 📂 Kategori Seçim Menüsü -->
+      <select 
+        [(ngModel)]="selectedCategory" 
+        (ngModelChange)="onCategoryChange($event)" 
+        style="padding: 10px 15px; border: 1px solid #cbd5e1; border-radius: 6px; background: white; cursor: pointer;">
+        <option value="">Tüm Kategoriler</option>
+        <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+      </select>
+    </div>
+
+    <!-- Yeni Kitap Ekle Butonu -->
+    <button *ngIf="isAdmin" (click)="navigateToAddBook.emit()" style="padding: 10px 16px; background: #3a0ccf; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; white-space: nowrap;">
+      + Yeni Kitap Ekle
+    </button>
+  </div>
+
+  <!-- 👇 BURAYA EKLİYORUZ: Arama yapılmışsa ve kitap bulunamadıysa çıkacak olan "İstek Gönder" Alanı -->
+  <!-- Arama yapılmışsa ve kitap bulunamadıysa çıkacak alan -->
+  <div *ngIf="searchTerm && books.length === 0" style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 30px; text-align: center; margin-bottom: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+    <p style="color: #64748b; font-size: 16px; margin-bottom: 15px;">
+      Aradığınız kriterlere uygun kitap bulunamadı. Bu kitabı admin'den talep etmek ister misiniz?
+    </p>
+    <button (click)="openWishlistModal()" style="padding: 10px 20px; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px;">
+      <i class="bi bi-bookmark-plus"></i> Admin'e Kitap İsteği Gönder
+    </button>
+  </div>
+
+  <!-- 👇 KİTAP İSTEK MODALI (Popup) -->
+  <div *ngIf="isWishlistModalOpen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 15px;">
+      
+      <h3 style="margin: 0; color: #1e293b; font-size: 18px;">Kitap Talep Et</h3>
+      <p style="margin: 0; color: #64748b; font-size: 13px;">Admin paneline düşmesi için kitap ve yazar bilgilerini girin.</p>
+
+      <!-- Kitap Adı Input -->
+      <div style="display: flex; flex-direction: column; gap: 5px; text-align: left;">
+        <label style="font-size: 13px; font-weight: bold; color: #334155;">Kitap Adı</label>
+        <input type="text" [(ngModel)]="modalBookTitle" style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none;" placeholder="Kitap adını yazın...">
+      </div>
+
+      <!-- Yazar Adı Input -->
+      <div style="display: flex; flex-direction: column; gap: 5px; text-align: left;">
+        <label style="font-size: 13px; font-weight: bold; color: #334155;">Yazar Adı</label>
+        <input type="text" [(ngModel)]="modalAuthor" style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none;" placeholder="Yazar adını yazın...">
+      </div>
+
+      <!-- Butonlar -->
+      <div style="display: flex; gap: 10px; margin-top: 10px;">
+        <button (click)="closeWishlistModal()" style="flex: 1; padding: 10px; background: #e2e8f0; color: #334155; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">
+          İptal
+        </button>
+        <button (click)="submitWishlist()" style="flex: 1; padding: 10px; background: #3a0ccf; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">
+          Gönder
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Hata Mesajı -->
+  <div *ngIf="errorMessage" style="padding: 12px; background: #fee2e2; color: #991b1b; border-radius: 6px; margin-bottom: 20px;">
+    {{ errorMessage }}
+  </div>
+
+  <!-- 👈 KİTAP KARTLARI LİSTESİ (Grid Yapısı) -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+    
+    <div *ngFor="let book of books" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e2e8f0;">
+      
+      <!-- Kart İçeriği -->
+      <div style="padding: 15px; text-align: center;">
+        
+        <!-- Kitap Kapağı (Base64 Görsel) -->
+        <div style="width: 100%; height: 180px; background: #f1f5f9; display: flex; justify-content: center; align-items: center; margin-bottom: 12px; border-radius: 4px; overflow: hidden;">
+          <img *ngIf="book.imageUrl" [src]="book.imageUrl" alt="{{ book.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+          <span *ngIf="!book.imageUrl" style="color: #94a3b8; font-size: 14px;">Resim Yok</span>
+        </div>
+
+        <!-- Kitap Adı & Yazar -->
+        <h3 style="font-size: 16px; color: #1e293b; margin: 0 0 5px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" [title]="book.title">
+          {{ book.title }}
+        </h3>
+        <p style="font-size: 14px; color: #64748b; margin: 0 0 10px 0;">{{ book.author }}</p>
+          
+        <!-- Stok Bilgisi -->
+        <div style="font-size: 13px; font-weight: bold; margin-bottom: 12px;">
+          <span [style.color]="((book.stock !== undefined ? book.stock : book.currentStock) > 0) ? '#16a34a' : '#dc2626'">
+  Stok: {{ book.stock !== undefined ? book.stock : book.currentStock }}
+</span>
+        </div>
+      </div>
+
+      <div style="padding: 0 15px 15px 15px; display: flex; gap: 10px;">
+        <!-- Ödünç Al Butonu (Herkese açık) -->
+        <button (click)="actionClick.emit(book)" style="flex: 1; padding: 8px; background: #10b981; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+          Ödünç Al
+        </button>
+
+        <!-- 👈 Güncelle Butonu (Sadece Adminlere Açık) -->
+        <button *ngIf="isAdmin" (click)="updateClick.emit(book)" style="flex: 1; padding: 8px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+          Güncelle
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

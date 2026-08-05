@@ -1,0 +1,37 @@
+<div style="display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f8fafc;">
+  <div style="background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 400px;">
+    <h2 style="text-align: center; margin-bottom: 24px; color: #1e293b;">Kütüphane Kayıt Ol</h2>
+    
+    <div *ngIf="errorMessage" style="color: red; margin-bottom: 15px; font-size: 14px; text-align: center;">
+      {{ errorMessage }}
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <label style="display: block; margin-bottom: 4px; font-size: 14px; color: #64748b;">Ad (First Name)</label>
+      <input type="text" [(ngModel)]="model.firstName" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box;" placeholder="Adınız">
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <label style="display: block; margin-bottom: 4px; font-size: 14px; color: #64748b;">Soyad (Last Name)</label>
+      <input type="text" [(ngModel)]="model.lastName" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box;" placeholder="Soyadınız">
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <label style="display: block; margin-bottom: 4px; font-size: 14px; color: #64748b;">E-posta (Email)</label>
+      <input type="email" [(ngModel)]="model.email" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box;" placeholder="E-posta adresiniz">
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; margin-bottom: 4px; font-size: 14px; color: #64748b;">Şifre (Password)</label>
+      <input type="password" [(ngModel)]="model.password" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box;" placeholder="Şifreniz">
+    </div>
+
+    <y-button [backgroundColor]="'#10b981'" (onClick)="submitRegister()">
+      Kayıt Ol
+    </y-button>
+
+    <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #64748b;">
+      Zaten hesabın var mı? <a routerLink="/login" style="color: #2563eb; text-decoration: none; font-weight: bold;">Giriş Yap</a>
+    </p>
+  </div>
+</div>

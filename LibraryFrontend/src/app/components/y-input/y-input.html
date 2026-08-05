@@ -1,0 +1,9 @@
+<div style="margin-bottom: 15px;">
+  <label *ngIf="label" style="display: block; margin-bottom: 5px; font-weight: bold; color: #475569;">{{ label }}</label>
+  <input 
+    [type]="type" 
+    [placeholder]="placeholder" 
+    [value]="value"
+    (input)="onInput($event)"
+    style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; outline: none; transition: border-color 0.2s;">
+</div>

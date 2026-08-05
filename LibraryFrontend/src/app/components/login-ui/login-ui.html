@@ -1,0 +1,27 @@
+<div style="display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f8fafc;">
+  <div style="background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 350px;">
+    <h2 style="text-align: center; margin-bottom: 24px; color: #1e293b;">Kütüphane Girişi</h2>
+    
+    <div *ngIf="errorMessage" style="color: red; margin-bottom: 15px; font-size: 14px; text-align: center;">
+      {{ errorMessage }}
+    </div>
+
+    <div style="margin-bottom: 16px;">
+      <label style="display: block; margin-bottom: 6px; font-size: 14px; color: #64748b;">E-posta (Email)</label>
+      <input type="email" [(ngModel)]="credentials.email" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box;" placeholder="E-posta adresinizi girin">
+    </div>
+
+    <div style="margin-bottom: 24px;">
+      <label style="display: block; margin-bottom: 6px; font-size: 14px; color: #64748b;">Şifre (Password)</label>
+      <input type="password" [(ngModel)]="credentials.password" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box;" placeholder="Şifrenizi girin">
+    </div>
+
+    <y-button (onClick)="submitLogin()">
+      Giriş Yap
+    </y-button>
+
+    <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #64748b;">
+      Hesabın yok mu? <a routerLink="/register" style="color: #2563eb; text-decoration: none; font-weight: bold;">Hemen Kayıt Ol</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div style="padding: 30px; font-family: Arial, sans-serif; background-color: #f8fafc; min-height: 100vh;">
+  <h2 style="color: #1e293b; margin-bottom: 24px;">Öğrenci Listesi</h2>
+
+  <div *ngIf="errorMessage" style="color: red; margin-bottom: 15px; font-size: 14px;">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Manuel Tablo Yerine YTable Bileşeni -->
+  <y-table 
+    [columns]="columns" 
+    [headerBackgroundColor]="'#bbf7d0'"
+    [data]="students">
+  </y-table>
+</div>

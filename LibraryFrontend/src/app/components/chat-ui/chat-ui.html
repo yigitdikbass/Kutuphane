@@ -1,0 +1,57 @@
+<div class="chat-container" style="display: flex; height: 80vh; border: 1px solid #ccc; font-family: sans-serif;">
+  
+  <!-- Sol Taraf: Veritabanından Gelen Öğrenci Listesi -->
+  <div class="user-list" style="width: 30%; border-right: 1px solid #ccc; padding: 10px; overflow-y: auto;">
+    <h3>Öğrenciler</h3>
+    <ul style="list-style: none; padding: 0;">
+      <li *ngFor="let user of users" 
+          (click)="selectUser(user.email)" 
+          [style.background]="selectedUserEmail === user.email ? '#e0e0e0' : 'transparent'"
+          style="padding: 10px; cursor: pointer; border-radius: 4px; margin-bottom: 5px;">
+        <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+        <small style="display: block; color: #666; font-size: 11px;">{{ user.email }}</small>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Sağ Taraf: Sohbet Alanı -->
+  <div class="chat-box" style="width: 70%; display: flex; flex-direction: column; padding: 10px;">
+    
+    <div *ngIf="selectedUserEmail; else selectUserTemplate" style="flex: 1; display: flex; flex-direction: column; height: 100%;">
+      <!-- Sohbet Başlığı -->
+      <div class="chat-header" style="border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 10px;">
+        <strong>Sohbet Edilen: {{ selectedUserEmail }}</strong>
+      </div>
+
+      <!-- Mesajlar Listesi -->
+      <div class="messages-area" style="flex: 1; overflow-y: auto; padding: 10px; background: #f9f9f9; display: flex; flex-direction: column; gap: 8px;">
+        <div *ngFor="let msg of messages" 
+             [style.align-self]="msg.senderEmail === currentUserEmail ? 'flex-end' : 'flex-start'"
+             [style.background]="msg.senderEmail === currentUserEmail ? '#dcf8c6' : '#fff'"
+             style="padding: 8px 12px; border-radius: 8px; max-width: 60%; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+          <small style="display: block; font-size: 10px; color: #666;">{{ msg.senderEmail }}</small>
+          <span>{{ msg.messageText }}</span>
+        </div>
+      </div>
+
+      <!-- Mesaj Gönderme Input ve Butonu -->
+      <div class="chat-input-area" style="display: flex; gap: 10px; margin-top: 10px;">
+        <input type="text" 
+               [(ngModel)]="newMessageText" 
+               (keyup.enter)="sendMessage()" 
+               placeholder="Bir mesaj yazın..." 
+               style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        <button (click)="sendMessage()" style="padding: 8px 16px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+          Gönder
+        </button>
+      </div>
+    </div>
+
+    <ng-template #selectUserTemplate>
+      <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #888;">
+        Sohbet etmek için soldaki listeden bir öğrenci seçin.
+      </div>
+    </ng-template>
+
+  </div>
+</div>

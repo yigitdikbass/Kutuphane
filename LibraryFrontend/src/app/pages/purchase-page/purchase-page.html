@@ -1,0 +1,20 @@
+<div style="padding: 20px; font-family: Arial, sans-serif;">
+  <h2 style="color: #1e293b; margin-bottom: 5px;">Satın Alma ve Stok Yönetimi</h2>
+  <hr style="border: 0; border-top: 1px solid #cbd5e1; margin-bottom: 25px;">
+
+  <div style="display: flex; gap: 30px; flex-wrap: wrap; align-items: flex-start;">
+    
+    <!-- Sol Taraf: Stok Giriş Formu -->
+    <div style="flex: 1; min-width: 350px;">
+      <app-purchase-add-ui (onAdd)="handleAddPurchase($event)" [books]="books">
+      </app-purchase-add-ui>
+    </div>
+
+    <!-- Sağ Taraf: Geçmiş Tablosu -->
+    <div style="flex: 1.5; min-width: 400px;">
+      <app-purchase-list-ui [purchases]="purchases">
+      </app-purchase-list-ui>
+    </div>
+
+  </div>
+</div>

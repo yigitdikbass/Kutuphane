@@ -1,0 +1,49 @@
+<div class="dashboard-home-container">
+  
+  <!-- Karşılama Banner -->
+  <div class="welcome-banner">
+    <div class="welcome-icon">📚</div>
+    <div class="welcome-text">
+      <h2>Kütüphane Otomasyonuna Hoş Geldiniz</h2>
+      <p>Sistemde en çok okunan ve üyelerimizin en çok tercih ettiği popüler kitapları aşağıda inceleyebilirsiniz.</p>
+    </div>
+  </div>
+
+  <!-- Popüler Kitaplar Bölümü -->
+  <div class="popular-books-section">
+    <div class="section-title">
+      <h3>🔥 En Çok Okunanlar</h3>
+      <span class="badge-subtitle">En popüler ilk 3 kitap</span>
+    </div>
+    
+    <div class="popular-books-list">
+      <div *ngFor="let book of popularBooks; let i = index" class="ranked-book-card">
+        
+        <!-- Sıralama Rozeti (#1, #2, #3 için özel renkler ekleyebiliriz) -->
+        <div class="rank-badge" [ngClass]="'rank-' + (i + 1)">
+          #{{ i + 1 }}
+        </div>
+        
+        <!-- Kitap Kapağı -->
+        <div class="book-img-wrapper">
+          <img [src]="book.imageUrl || 'assets/default-book.png'" alt="Kitap Kapağı" class="ranked-book-img">
+        </div>
+        
+        <!-- Kitap Bilgileri -->
+        <div class="ranked-book-info">
+          <h4>{{ book.title }}</h4>
+          <p class="author-name">{{ book.author }}</p>
+          <div class="card-footer-info">
+            <span class="stock-info">📦 Stok: {{ book.currentStock }}</span>
+          </div>
+        </div>
+
+      </div>
+      
+      <div *ngIf="popularBooks.length === 0" class="no-books">
+        <p>📭 Henüz popüler kitap verisi bulunmuyor.</p>
+      </div>
+    </div>
+  </div>
+
+</div>

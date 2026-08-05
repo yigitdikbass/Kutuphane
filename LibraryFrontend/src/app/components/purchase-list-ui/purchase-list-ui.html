@@ -1,0 +1,17 @@
+<div class="card p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Satın Alma Geçmişi</h3>
+  </div>
+
+  <!-- y-table sütun yapısına uygun nesne dizisi olarak güncellendi -->
+  <y-table 
+    [data]="purchases" 
+    [columns]="[
+      { header: 'ID', field: 'id' },
+      { header: 'Kitap Adı', field: 'bookTitle' },
+      { header: 'Adet', field: 'quantity' },
+      { header: 'Tedarikçi', field: 'supplier' },
+      { header: 'Tarih', field: 'purchaseDate' }
+    ]">
+  </y-table>
+</div>

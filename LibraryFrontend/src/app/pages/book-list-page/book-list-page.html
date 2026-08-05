@@ -1,0 +1,129 @@
+<!-- Kitap Listesi UI Bileşeni (Arama özellikleri eklendi) -->
+<app-book-list-ui
+  [books]="books"
+  [allBooks]="books"
+  [errorMessage]="errorMessage"
+  [isAdmin]="isAdmin()"
+  [searchTerm]="searchTerm"
+  (searchTermChange)="searchTerm = $event"
+  (search)="onSearch()"
+  [categories]="categories"
+  [selectedCategory]="selectedCategory"
+  (categoryChange)="onCategoryChange($event)"
+  (navigateToAddBook)="navigateToAddBook()"
+  (actionClick)="handleActionClick($event)"
+  (updateClick)="openUpdateModal($event)"
+  (sendWishlist)="sendWishlistRequest($event)">
+</app-book-list-ui>
+
+<!-- 1. ÖDÜNÇ ALMA MODALI -->
+<y-modal [isOpen]="isModalOpen" (close)="closeModal()">
+  <div *ngIf="selectedBook">
+    <h3 style="margin-top: 0; color: #1e293b;">Kitap Ödünç Al</h3>
+    
+    <!-- Kitap Kapağı -->
+    <div style="text-align: center; margin-bottom: 15px;" *ngIf="selectedBook.imageUrl">
+      <img [src]="selectedBook.imageUrl" alt="Kitap Kapağı" style="max-width: 120px; height: 160px; object-fit: cover; border-radius: 6px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+    </div>
+
+    <p><b>Kitap:</b> {{ selectedBook.title }}</p>
+    <p><b>Yazar:</b> {{ selectedBook.author }}</p>
+    <p><b>Stok:</b> {{ selectedBook.currentStock }}</p>
+
+    <!-- Teslim Tarihi Seçimi -->
+    <div style="margin-bottom: 15px;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #475569;">Son Teslim Tarihi:</label>
+      <input type="date" [(ngModel)]="selectedDueDate" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; outline: none;">
+    </div>
+
+    <!-- Onayla Butonu -->
+    <button (click)="confirmBorrow()" style="width: 100%; padding: 12px; background: #3a0ccf; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">
+      Kiralamayı Onayla
+    </button>
+  </div>
+</y-modal>
+
+
+<!-- 2. GÜNCELLEME MODALI (Kategori Dahil) -->
+<y-modal [isOpen]="isUpdateModalOpen" (close)="closeUpdateModal()">
+  <div *ngIf="selectedBookForUpdate" style="max-height: 80vh; overflow-y: auto; padding-right: 5px;">
+    <h3 style="margin-top: 0; color: #1e293b;">Kitap Güncelle</h3>
+
+    <!-- Mevcut / Yeni Görsel Önizleme -->
+    <div style="text-align: center; margin-bottom: 15px;">
+      <img *ngIf="selectedBookForUpdate.imageUrl" [src]="selectedBookForUpdate.imageUrl" alt="Kapak" style="width: 100px; height: 140px; object-fit: cover; border-radius: 6px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+      <div *ngIf="!selectedBookForUpdate.imageUrl" style="width: 100px; height: 140px; background: #e2e8f0; margin: 0 auto; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #64748b; font-size: 12px;">Görsel Yok</div>
+    </div>
+
+    <!-- Yeni Resim Seçme (Base64) -->
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; margin-bottom: 4px; font-weight: bold; color: #475569; font-size: 13px;">Kapak Resmi Değiştir (Opsiyonel)</label>
+      <input type="file" (change)="onFileSelectedForUpdate($event)" accept="image/*" style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px;">
+    </div>
+
+    <!-- Kitap Adı -->
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; margin-bottom: 4px; font-weight: bold; color: #475569; font-size: 13px;">Kitap Adı</label>
+      <input type="text" [(ngModel)]="selectedBookForUpdate.title" style="width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; outline: none;">
+    </div>
+
+    <!-- Yazar -->
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; margin-bottom: 4px; font-weight: bold; color: #475569; font-size: 13px;">Yazar</label>
+      <input type="text" [(ngModel)]="selectedBookForUpdate.author" style="width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; outline: none;">
+    </div>
+
+    <!-- Stok (Salt Okunur - Bilgi Amaçlı) -->
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; margin-bottom: 4px; font-weight: bold; color: #475569; font-size: 13px;">Mevcut Stok (Stok artışı için Purchase sayfasını kullanın)</label>
+      <input type="number" [value]="selectedBookForUpdate.stock" disabled style="width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; background-color: #f1f5f9; color: #64748b; cursor: not-allowed;">
+    </div>
+
+   <!-- Kategori Seçimi Dropdown -->
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; margin-bottom: 4px; font-weight: bold; color: #475569; font-size: 13px;">Kategori</label>
+      <select [(ngModel)]="selectedBookForUpdate.categoryId" style="width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; background-color: white; outline: none;">
+        <option value="" disabled>Kategori Seçiniz</option>
+        <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+      </select>
+    </div>
+
+    <!-- Açıklama -->
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; margin-bottom: 4px; font-weight: bold; color: #475569; font-size: 13px;">Açıklama</label>
+      <textarea [(ngModel)]="selectedBookForUpdate.description" style="width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; height: 70px; outline: none; resize: vertical;"></textarea>
+    </div>
+
+    <!-- Müsaitlik Durumu -->
+    <div style="margin-bottom: 18px; display: flex; align-items: center; gap: 8px;">
+       <input type="checkbox" [(ngModel)]="selectedBookForUpdate.isAvailable" id="isAvailableUpdate" style="width: 16px; height: 16px; cursor: pointer;">
+       <label for="isAvailableUpdate" style="font-weight: bold; color: #475569; cursor: pointer;">Müsait mi?</label>
+    </div>
+
+    <!-- Kaydet Butonu -->
+    <button (click)="confirmUpdate()" style="width: 100%; padding: 12px; background: #3b82f6; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">
+      Değişiklikleri Kaydet
+    </button>
+  </div>
+</y-modal>
+
+<!-- Modernize Edilmiş Sayfalama (Paginator) Kontrolleri -->
+<div class="pagination-container" style="display: flex; justify-content: center; align-items: center; gap: 20px; margin: 35px 0; background: #f8fafc; padding: 12px 20px; border-radius: 12px; border: 1px solid #e2e8f0; width: fit-content; margin-left: auto; margin-right: auto; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+  
+  <!-- Önceki Sayfa Butonu -->
+  <button class="btn btn-outline-secondary" (click)="previousPage()" [disabled]="pageNumber === 1" style="padding: 8px 16px; border-radius: 8px; border: 1px solid #cbd5e1; background: white; color: #334155; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;">
+    ⬅️ Önceki
+  </button>
+  
+  <!-- Bilgi Alanı -->
+  <span style="font-weight: 600; color: #475569; font-size: 14px; letter-spacing: 0.3px;">
+    Sayfa <span style="color: #3a0ccf;">{{ pageNumber }}</span> / {{ totalPages }} 
+    <span style="color: #94a3b8; font-weight: normal; margin-left: 6px;">(Toplam {{ totalCount }} kitap)</span>
+  </span>
+
+  <!-- Sonraki Sayfa Butonu -->
+  <button class="btn btn-outline-secondary" (click)="nextPage()" [disabled]="pageNumber >= totalPages" style="padding: 8px 16px; border-radius: 8px; border: 1px solid #cbd5e1; background: white; color: #334155; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;">
+    Sonraki ➡️
+  </button>
+
+</div>

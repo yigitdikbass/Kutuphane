@@ -1,0 +1,17 @@
+<div style="padding: 30px; font-family: Arial, sans-serif; background-color: #f8fafc; min-height: 100vh;">
+  <h2 style="color: #1e293b; margin-bottom: 24px;">Ödünç Kitap Listesi</h2>
+
+  <div *ngIf="errorMessage" style="color: red; margin-bottom: 15px; font-size: 14px;">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Ortak y-table bileşeni ve Page'den gelen kolonlar -->
+  <y-table 
+    [columns]="columns" 
+    [data]="loans" 
+    [showAction]="true" 
+    [actionButtonText]="'Kitabı Geri Al'"
+    [headerBackgroundColor]="'#e2e8f0'"
+    (actionClick)="actionClick.emit($event.id)">
+  </y-table>
+</div>

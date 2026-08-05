@@ -1,0 +1,64 @@
+<div style="padding: 30px; font-family: Arial, sans-serif; background-color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center;">
+  <div style="max-width: 500px; width: 100%; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <h2 style="margin-bottom: 20px; color: #1e293b;">Yeni Kitap Ekle (Katalog Tanımı)</h2>
+
+    <!-- Kitap Adı -->
+    <div style="margin-bottom: 15px;">
+      <y-input 
+        label="Kitap Adı (Title)" 
+        type="text" 
+        [(value)]="book.title" 
+        placeholder="Kitap adını girin">
+      </y-input>
+    </div>
+
+    <!-- Yazar -->
+    <div style="margin-bottom: 15px;">
+      <y-input 
+        label="Yazar (Author)" 
+        type="text" 
+        [(value)]="book.author" 
+        placeholder="Yazar adını girin">
+      </y-input>
+    </div>
+
+    <!-- Kategori Seçimi Dropdown -->
+    <div style="margin-bottom: 15px;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #475569;">Kategori</label>
+      <select [(ngModel)]="book.categoryId" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; background-color: white;">
+        <option value="" disabled selected>Kategori Seçiniz</option>
+        <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+      </select>
+    </div>
+
+    <!-- Kitap Kapağı / Resim Seçme -->
+    <div style="margin-bottom: 15px;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #475569;">Kitap Kapağı (Resim)</label>
+      <input type="file" (change)="fileSelected.emit($event)" accept="image/*" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box;">
+    </div>
+
+    <!-- 👈 Kitap Metin İçeriği (.txt Dosyası) -->
+    <div style="margin-bottom: 15px;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #475569;">Kitap Metni (.txt Dosyası)</label>
+      <input type="file" (change)="contentFileSelected.emit($event)" accept=".txt" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box;">
+      <small style="color: #64748b; font-size: 12px;">Okuma ekranı için kitabın tamamını içeren bir .txt dosyası yükleyin.</small>
+    </div>
+
+    <!-- Açıklama -->
+    <div style="margin-bottom: 15px;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #475569;">Açıklama (Description)</label>
+      <textarea [(ngModel)]="book.description" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; height: 80px;" placeholder="Kitap açıklaması"></textarea>
+    </div>
+
+    <!-- Müsaitlik Checkbox Alanı -->
+    <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+      <input type="checkbox" [(ngModel)]="book.isAvailable" id="isAvailable" style="width: 18px; height: 18px;">
+      <label for="isAvailable" style="font-weight: bold; color: #475569; cursor: pointer;">Müsait mi?</label>
+    </div>
+
+    <!-- Kaydet Butonu -->
+    <y-button [backgroundColor]="'#3a0ccf'" (onClick)="save.emit()">
+        Kitabı Kaydet
+    </y-button>
+  </div>
+</div>

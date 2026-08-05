@@ -1,0 +1,50 @@
+<div style="width: 250px; background-color: #1e293b; height: 100vh; padding: 20px; box-sizing: border-box; color: white; display: flex; flex-direction: column; justify-content: space-between;">
+  
+  <!-- Üst Kısım: Başlık ve Menüler -->
+  <div>
+    <h2 style="text-align: center; margin-bottom: 30px; font-size: 18px; border-bottom: 1px solid #334155; padding-bottom: 15px;">
+      Kütüphane Paneli
+    </h2>
+    
+    <nav style="display: flex; flex-direction: column; gap: 10px;">
+      <!-- Herkes Kitap Yönetimini görebilir -->
+      <a routerLink="/dashboard/books" style="padding: 12px 15px; background: #334155; color: white; text-decoration: none; border-radius: 6px; display: block; transition: 0.2s;">
+        📁 Kitap Yönetimi
+      </a>
+
+      <!-- 💬 Herkesin erişebileceği Sohbet Menüsü -->
+      <a routerLink="/dashboard/chat" style="padding: 12px 15px; background: #334155; color: white; text-decoration: none; border-radius: 6px; display: block; transition: 0.2s;">
+        💬 Canlı Sohbet
+      </a>
+
+      <!-- 👈 Sadece Adminlerin görebileceği menüler -->
+      <a *ngIf="isAdmin()" routerLink="/dashboard/students" style="padding: 12px 15px; background: #334155; color: white; text-decoration: none; border-radius: 6px; display: block; transition: 0.2s;">
+        🎓 Öğrenci Yönetimi
+      </a>
+      
+      <a *ngIf="isAdmin()" routerLink="/dashboard/loans" style="padding: 12px 15px; background: #334155; color: white; text-decoration: none; border-radius: 6px; display: block; transition: 0.2s;">
+        📋 Loan Yönetimi
+      </a>
+      
+      <a *ngIf="isAdmin()" routerLink="/dashboard/purchases" style="padding: 12px 15px; background: #334155; color: white; text-decoration: none; border-radius: 6px; display: block; transition: 0.2s;">
+        📦 Stok / Satın Alma
+      </a>
+
+      <!-- Sol menüye eklenecek sekme -->
+      <a routerLink="/dashboard/my-loans" style="padding: 12px 15px; background: #334155; color: white; text-decoration: none; border-radius: 6px; display: block; transition: 0.2s;">
+        📚 Ödünç Aldıklarım
+      </a>
+      <a *ngIf="isAdmin()" routerLink="/dashboard/wishlists" class="menu-item">
+        <i class="icon-bookmark"></i> İstek Listesi
+      </a>
+    </nav>
+  </div>
+
+  <!-- Alt Kısım: Çıkış Yap Butonu -->
+  <div style="border-top: 1px solid #334155; padding-top: 15px;">
+    <button (click)="onLogout()" style="width: 100%; padding: 12px 15px; background: #ef4444; color: white; border: none; text-align: left; border-radius: 6px; cursor: pointer; font-weight: bold; display: block; transition: 0.2s;">
+      🚪 Çıkış Yap
+    </button>
+  </div>
+
+</div>
