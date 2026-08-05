@@ -1,7 +1,9 @@
 ﻿using Core.Entities;
 using Core.Results;
 
+namespace Business.Abstract;
+
 public interface ICategoryService
 {
-    DataResult<List<Category>> GetAll();
+    Task<DataResult<List<Category>>> GetAll();
 }

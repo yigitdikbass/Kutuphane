@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LibraryService } from '../../services/library.service';
+import { StudentService } from '../../services/student.service';
 import { StudentListUiComponent } from '../../components/student-list-ui/student-list-ui';
 
 @Component({
@@ -13,22 +13,20 @@ export class StudentListPageComponent implements OnInit {
   students: any[] = [];
   errorMessage: string = '';
 
-  // 👈 Tablo kolonları artık burada, Page katmanında duruyor
   tableColumns = [
-    
     { header: 'Ad', field: 'firstName' },
     { header: 'Soyad', field: 'lastName' },
     { header: 'E-posta', field: 'email' }
   ];
 
-  constructor(private libraryService: LibraryService) {}
+  constructor(private studentService: StudentService) {}
 
   ngOnInit(): void {
     this.loadStudents();
   }
 
   loadStudents() {
-    this.libraryService.getStudents().subscribe({
+    this.studentService.getStudents().subscribe({
       next: (response: any) => {
         this.students = response.data || response;
       },

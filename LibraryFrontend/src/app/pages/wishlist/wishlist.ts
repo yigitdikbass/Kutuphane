@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { LibraryService } from '../../services/library.service';
+import { WishlistService } from '../../services/wishlist.service';
+import { BookService } from '../../services/book.service';
 
 @Component({
   selector: 'app-wishlist',
@@ -11,19 +12,22 @@ import { LibraryService } from '../../services/library.service';
 })
 export class WishlistComponent implements OnInit {
   wishlists: any[] = [];
-  allBooks: any[] = []; // 👈 Kütüphanedeki tüm kitapları tutacağımız liste
+  allBooks: any[] = [];
   isLoading: boolean = false;
 
-  constructor(private libraryService: LibraryService) {}
+  constructor(
+    private wishlistService: WishlistService,
+    private bookService: BookService
+  ) {}
 
   ngOnInit(): void {
     this.loadWishlists();
-    this.loadAllBooks(); // 👈 Sayfa açıldığında kütüphanedeki kitapları da çekiyoruz
+    this.loadAllBooks();
   }
 
   loadWishlists() {
     this.isLoading = true;
-    this.libraryService.getWishlists().subscribe({
+    this.wishlistService.getWishlists().subscribe({
       next: (response) => {
         this.wishlists = response.data || response;
         this.isLoading = false;
@@ -35,9 +39,8 @@ export class WishlistComponent implements OnInit {
     });
   }
 
-  // 👈 Kütüphanedeki mevcut kitapları çeken fonksiyon
   loadAllBooks() {
-    this.libraryService.getBooks().subscribe({
+    this.bookService.getBooks().subscribe({
       next: (response) => {
         this.allBooks = response.data || response;
       },
@@ -47,7 +50,6 @@ export class WishlistComponent implements OnInit {
     });
   }
 
-  // 👈 İstek listesindeki kitabın kütüphanede olup olmadığını kontrol eden fonksiyon
   isBookAlreadyAdded(bookTitle: string): boolean {
     if (!bookTitle || !this.allBooks) return false;
     return this.allBooks.some(b => b.title.toLowerCase().trim() === bookTitle.toLowerCase().trim());
@@ -55,7 +57,7 @@ export class WishlistComponent implements OnInit {
 
   deleteWishlist(id: number) {
     if (confirm('Bu isteği silmek/reddetmek istediğinize emin misiniz?')) {
-      this.libraryService.deleteWishlist(id).subscribe({
+      this.wishlistService.deleteWishlist(id).subscribe({
         next: () => {
           this.wishlists = this.wishlists.filter(w => w.id !== id);
         },

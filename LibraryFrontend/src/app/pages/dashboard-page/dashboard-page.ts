@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardUiComponent } from '../../components/dashboard-ui/dashboard-ui';
-import { LibraryService } from '../../services/library.service'; // 🔑 Servis yolu projenize göre değişebilir
+import { BookService } from '../../services/book.service';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -14,14 +14,14 @@ export class DashboardPageComponent implements OnInit {
 
   popularBooks: any[] = [];
 
-  constructor(private libraryService: LibraryService) {}
+  constructor(private bookService: BookService) {}
 
   ngOnInit(): void {
     this.loadPopularBooks();
   }
 
   loadPopularBooks() {
-    this.libraryService.getTop3PopularBooks().subscribe({
+    this.bookService.getTop3PopularBooks().subscribe({
       next: (response: any) => {
         this.popularBooks = response.data || response;
       },

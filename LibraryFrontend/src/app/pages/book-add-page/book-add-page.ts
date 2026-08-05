@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { LibraryService } from '../../services/library.service';
+import { BookService } from '../../services/book.service';
+import { CategoryService } from '../../services/category.service';
 import { BookAddUiComponent } from '../../components/book-add-ui/book-add-ui';
 
 @Component({
@@ -16,22 +17,26 @@ export class BookAddPageComponent implements OnInit {
     author: '',
     description: '',
     stock: 0,
-    imageUrl: '', 
+    imageUrl: '',
     isAvailable: true,
     categoryId: null,
-    contentFile: null as File | null // 👈 TXT dosyasını tutacak değişken
+    contentFile: null as File | null
   };
 
   categories: any[] = [];
 
-  constructor(private libraryService: LibraryService, private router: Router) {}
+  constructor(
+    private bookService: BookService,
+    private categoryService: CategoryService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.getCategories();
   }
 
   getCategories() {
-    this.libraryService.getCategories().subscribe({
+    this.categoryService.getCategories().subscribe({
       next: (response: any) => {
         this.categories = response.data || response;
       },
@@ -41,7 +46,6 @@ export class BookAddPageComponent implements OnInit {
     });
   }
 
-  // Kapak Resmi Seçildiğinde
   onFileSelected(event: any) {
     const file: File = event.target.files[0];
     if (file) {
@@ -53,7 +57,6 @@ export class BookAddPageComponent implements OnInit {
     }
   }
 
-  // 👈 Kitap İçeriği (.txt) Seçildiğinde
   onContentFileSelected(event: any) {
     const file: File = event.target.files[0];
     if (file) {
@@ -61,7 +64,7 @@ export class BookAddPageComponent implements OnInit {
     }
   }
 
- saveBook() {
+  saveBook() {
     const catId = Number(this.book.categoryId);
 
     const formData = new FormData();
@@ -71,24 +74,22 @@ export class BookAddPageComponent implements OnInit {
     formData.append('stock', String(this.book.stock || 0));
     formData.append('isAvailable', String(this.book.isAvailable));
     formData.append('categoryId', String(isNaN(catId) || catId <= 0 ? 1 : catId));
-    
+
     if (this.book.imageUrl) {
       formData.append('imageUrl', this.book.imageUrl);
     }
-    
-    // TXT dosyası eklenmişse FormData'ya ekle
+
     if (this.book.contentFile) {
       formData.append('contentFile', this.book.contentFile);
     }
 
-    this.libraryService.addBook(formData).subscribe({
+    this.bookService.addBook(formData).subscribe({
       next: () => {
         alert('Kitap başarıyla ve içeriğiyle birlikte eklendi!');
         this.router.navigate(['/dashboard/books']);
       },
       error: (err) => {
         console.error('Kitap eklenirken detaylı hata:', err);
-        // Backend'den gelen detaylı hata mesajını görmek için:
         const errorMsg = err.error?.message || err.message || 'Kitap eklenemedi.';
         alert(errorMsg);
       }

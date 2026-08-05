@@ -16,9 +16,9 @@ namespace WebAPI.Controllers // Kendi Controller namespace'ine göre ayarla
 
         // Angular tarafındaki getCategories() metodunun istek attığı endpoint: api/categories/getallCategories
         [HttpGet("getallCategories")]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll()
         {
-            var result = _categoryService.GetAll();
+            var result = await _categoryService.GetAll();
             return result.Success ? Ok(result) : BadRequest(result);
         }
     }

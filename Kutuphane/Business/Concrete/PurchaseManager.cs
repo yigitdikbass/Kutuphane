@@ -1,4 +1,5 @@
 ﻿using Business.Abstract;
+using Core.Constants;
 using Core.DTOs;
 using Core.Entities;
 using Core.Results;
@@ -10,11 +11,13 @@ public class PurchaseManager : IPurchaseService
 {
     private readonly IPurchaseRepository _purchaseRepository;
     private readonly IBookRepository _bookRepository;
+    private readonly ICacheService _cacheService;
 
-    public PurchaseManager(IPurchaseRepository purchaseRepository, IBookRepository bookRepository)
+    public PurchaseManager(IPurchaseRepository purchaseRepository, IBookRepository bookRepository, ICacheService cacheService)
     {
         _purchaseRepository = purchaseRepository;
         _bookRepository = bookRepository;
+        _cacheService = cacheService;
     }
 
     public DataResult<List<PurchaseDetailDto>> GetAll()
@@ -75,6 +78,11 @@ public class PurchaseManager : IPurchaseService
         // 2. Kitabın stoğunu gelen miktar kadar artır
         book.Stock += purchaseDto.Quantity;
         _bookRepository.Update(book);
+
+        // Stok değişti — BookManager dışından yapılan bu değişiklik cache'e
+        // yansımaz, elle temizliyoruz.
+        await _cacheService.RemoveAsync(CacheKeys.AllBooks);
+        await _cacheService.RemoveAsync(CacheKeys.Top3Books);
 
         // Not: Purchases tablosuna bu kayıt eklendiğinde, CDC bunu yakalayacak 
         // ve KafkaConsumerService üzerinden otomatik olarak loglayacaktır!

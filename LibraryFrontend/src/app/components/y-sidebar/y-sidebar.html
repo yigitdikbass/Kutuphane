@@ -34,8 +34,12 @@
       <a routerLink="/dashboard/my-loans" style="padding: 12px 15px; background: #334155; color: white; text-decoration: none; border-radius: 6px; display: block; transition: 0.2s;">
         📚 Ödünç Aldıklarım
       </a>
-      <a *ngIf="isAdmin()" routerLink="/dashboard/wishlists" class="menu-item">
-        <i class="icon-bookmark"></i> İstek Listesi
+
+      <!-- Diğerleriyle aynı stil: eskiden "class=menu-item" ve var olmayan bir
+           ikon class'ı kullanıyordu, o yüzden düz mor/altı çizili link gibi
+           görünüyordu. Artık diğer menü öğeleriyle birebir aynı inline stil. -->
+      <a *ngIf="isAdmin()" routerLink="/dashboard/wishlists" style="padding: 12px 15px; background: #334155; color: white; text-decoration: none; border-radius: 6px; display: block; transition: 0.2s;">
+        🔖 İstek Listesi
       </a>
     </nav>
   </div>

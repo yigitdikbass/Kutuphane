@@ -1,13 +1,14 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common'; // <-- 1. CommonModule eklendi (*ngIf için)
-import { RouterModule, Router } from '@angular/router'; // routerLink için
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { StockSignalRService } from '../../services/stock-signalr.service';
+import { AuthService } from '../../services/auth.service';
 import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'y-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterModule], // <-- 2. imports dizisine CommonModule dahil edildi
+  imports: [CommonModule, RouterModule],
   templateUrl: './y-sidebar.html',
 })
 export class YSidebarComponent implements OnInit, OnDestroy {
@@ -15,7 +16,7 @@ export class YSidebarComponent implements OnInit, OnDestroy {
 
   constructor(
     private stockSignalRService: StockSignalRService,
-    private router: Router // Çıkış yapınca yönlendirme yapmak için
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -28,18 +29,17 @@ export class YSidebarComponent implements OnInit, OnDestroy {
   }
 
   isAdmin(): boolean {
-  if (typeof window !== 'undefined' && localStorage) {
-    const role = localStorage.getItem('role');
-    // Boşlukları temizleyip büyük/küçük harf duyarlılığı olmadan 'admin' olup olmadığını kontrol ediyoruz
-    return role ? role.trim().toLowerCase() === 'admin' : false;
+    if (typeof window !== 'undefined' && localStorage) {
+      const role = localStorage.getItem('role');
+      return role ? role.trim().toLowerCase() === 'admin' : false;
+    }
+    return false;
   }
-  return false;
-}
 
-  // 3. HTML'de aranan fakat eksik olan onLogout fonksiyonu eklendi
   onLogout(): void {
-    localStorage.removeItem('token'); // Veya giriş token'ını temizleme işlemi
-    this.router.navigate(['/login']); // Login sayfasına yönlendirme
+    // Artık AuthService.logout() kullanıyoruz — token, role ve userId'yi
+    // tek yerden temizliyor (öncesinde burada sadece token siliniyordu).
+    this.authService.logout();
   }
 
   ngOnDestroy(): void {

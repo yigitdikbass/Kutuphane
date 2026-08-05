@@ -24,7 +24,7 @@ public class ChatBotManager : IChatBotService
     {
         try
         {
-            var bookResult = _bookService.GetAll();
+            var bookResult = await _bookService.GetAll();
             var allBooks = bookResult.Data ?? new List<BookDetailDto>();
 
             var keywords = message.ToLower().Split(new[] { ' ', '.', ',', '?' }, StringSplitOptions.RemoveEmptyEntries);

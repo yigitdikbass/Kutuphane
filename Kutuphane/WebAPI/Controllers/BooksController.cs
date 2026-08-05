@@ -22,7 +22,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpGet("getallBooks")]
-        public IActionResult GetAll([FromQuery] int? pageNumber, [FromQuery] int? pageSize)
+        public async Task<IActionResult> GetAll([FromQuery] int? pageNumber, [FromQuery] int? pageSize)
         {
             // Eğer sayfalama parametreleri gönderildiyse sayfalanmış veriyi dön
             if (pageNumber.HasValue && pageSize.HasValue)
@@ -40,7 +40,7 @@ namespace WebAPI.Controllers
             }
 
             // Parametre yoksa eskisi gibi tüm listeyi dön
-            return Ok(_bookService.GetAll());
+            return Ok(await _bookService.GetAll());
         }
 
         [HttpGet("getbyid/Book")]
@@ -87,9 +87,9 @@ namespace WebAPI.Controllers
         }
 
         [HttpGet("top3popular")]
-        public IActionResult GetTop3PopularBooks()
+        public async Task<IActionResult> GetTop3PopularBooks()
         {
-            var result = _bookService.GetTop3PopularBooks();
+            var result = await _bookService.GetTop3PopularBooks();
             if (result.Success)
             {
                 return Ok(result);

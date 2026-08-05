@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { LibraryService } from '../../services/library.service';
+import { StudentService } from '../../services/student.service';
 import { RegisterUiComponent } from '../../components/register-ui/register-ui';
 
 @Component({
@@ -19,10 +19,10 @@ export class RegisterPageComponent {
   };
   errorMessage = '';
 
-  constructor(private libraryService: LibraryService, private router: Router) {}
+  constructor(private studentService: StudentService, private router: Router) {}
 
   handleRegister(formData: any) {
-    this.libraryService.addStudent(formData).subscribe({
+    this.studentService.addStudent(formData).subscribe({
       next: (response: any) => {
         alert('Kayıt başarılı! Giriş sayfasına yönlendiriliyorsunuz.');
         this.router.navigate(['/login']);

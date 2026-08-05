@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -21,32 +21,38 @@ export class ChatService {
 
   private apiUrl = 'https://localhost:7027/api/messages';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private ngZone: NgZone) {}
 
   // 1. SignalR Bağlantısını Başlatma ve E-posta Kaydı
   public startConnection(email: string) {
     this.hubConnection = new signalR.HubConnectionBuilder()
-  .withUrl('https://localhost:7027/chathub', {
-    accessTokenFactory: () => {
-      // LocalStorage'dan veya state'den JWT token'ı alıp dönüyoruz
-      return localStorage.getItem('token') || '';
-    }
-  })
-  .withAutomaticReconnect()
-  .build();
+      .withUrl('https://localhost:7027/chathub', {
+        accessTokenFactory: () => {
+          return localStorage.getItem('token') || '';
+        }
+      })
+      .withAutomaticReconnect()
+      .build();
 
     this.hubConnection
       .start()
       .then(() => {
         console.log('SignalR bağlantısı başarılı.');
-        // Bağlantı kurulur kurulmaz e-postamızı sunucuya bildiriyoruz
         this.registerUser(email);
       })
       .catch(err => console.log('Bağlantı hatası: ', err));
 
     // Sunucudan mesaj geldiğinde tetiklenecek dinleyici
     this.hubConnection.on('ReceiveMessage', (message: MessageDto) => {
-      this.messageSource.next(message);
+      // KRİTİK: SignalR callback'i SSR + withEventReplay() ile bazen
+      // Angular'ın zone'unun dışında çalışıyor, bu yüzden mesaj geldiğinde
+      // component ekranı otomatik güncellenmiyordu (chat-ui.ts'te elle
+      // cdr.detectChanges() çağırmak zorunda kalınmıştı). ngZone.run() ile
+      // bunu artık zorla Angular zone'una sokuyoruz, her component ayrı
+      // ayrı manuel change detection tetiklemek zorunda kalmıyor.
+      this.ngZone.run(() => {
+        this.messageSource.next(message);
+      });
     });
   }
 
@@ -57,10 +63,9 @@ export class ChatService {
 
   // 2. Özel Mesaj Gönderme
   public sendPrivateMessage(receiverEmail: string, messageText: string) {
-  // Backend artık senderEmail'i token'dan aldığı için buraya sadece alıcı ve mesaj metnini yolluyoruz
-  return this.hubConnection.invoke('SendPrivateMessage', receiverEmail, messageText)
-    .catch(err => console.error('Mesaj gönderme hatası: ', err));
-}
+    return this.hubConnection.invoke('SendPrivateMessage', receiverEmail, messageText)
+      .catch(err => console.error('Mesaj gönderme hatası: ', err));
+  }
 
   // 3. Geçmiş Mesajları Çekme (HTTP GET)
   public getMessageHistory(user1: string, user2: string): Observable<MessageDto[]> {
@@ -68,7 +73,6 @@ export class ChatService {
   }
 
   public askChatBot(message: string): Observable<any> {
-  // Artık düz string yerine nesne (object) gönderiyoruz, bu hiçbir zaman model binding hatası vermez!
-  return this.http.post<any>(`${this.apiUrl.replace('/messages', '')}/chatbot/ask`, { message: message });
-}
+    return this.http.post<any>(`${this.apiUrl.replace('/messages', '')}/chatbot/ask`, { message: message });
+  }
 }

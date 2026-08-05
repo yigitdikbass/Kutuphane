@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LibraryService } from '../../services/library.service';
+import { LoanService } from '../../services/loan.service';
 import { LoanListUiComponent } from '../../components/loan-list-ui/loan-list-ui';
 
 @Component({
@@ -13,23 +13,21 @@ export class LoanListPageComponent implements OnInit {
   loans: any[] = [];
   errorMessage: string = '';
 
-  // 👈 Tablo sütunları artık tam istenildiği gibi Page katmanında
   tableColumns = [
-    
     { header: 'Kitap', field: 'bookTitle' },
     { header: 'Öğrenci', field: 'studentFullName' },
     { header: 'Ödünç Veriliş Tarihi', field: 'loanDate' },
     { header: 'Son Teslim Tarihi', field: 'dueDate' }
   ];
 
-  constructor(private libraryService: LibraryService) {}
+  constructor(private loanService: LoanService) {}
 
   ngOnInit(): void {
     this.loadLoans();
   }
 
   loadLoans() {
-    this.libraryService.getLoans().subscribe({
+    this.loanService.getLoans().subscribe({
       next: (response: any) => {
         this.loans = response.data || response;
       },
@@ -41,7 +39,7 @@ export class LoanListPageComponent implements OnInit {
   }
 
   handleReturnBook(loanId: number) {
-    this.libraryService.returnBookLoan(loanId).subscribe({
+    this.loanService.returnBookLoan(loanId).subscribe({
       next: () => {
         alert('Kitap başarıyla iade alındı!');
         this.loadLoans();

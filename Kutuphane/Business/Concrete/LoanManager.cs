@@ -1,4 +1,5 @@
 using Business.Abstract;
+using Core.Constants;
 using Core.DTOs;
 using Core.Entities;
 using Core.Results;
@@ -12,17 +13,20 @@ public class LoanManager : ILoanService
     private readonly IBookRepository _bookRepository;
     private readonly IStudentRepository _studentRepository;
     private readonly IBookService _bookService;
+    private readonly ICacheService _cacheService;
 
     public LoanManager(
         ILoanRepository loanRepository,
         IBookRepository bookRepository,
         IStudentRepository studentRepository,
-        IBookService bookService)
+        IBookService bookService,
+        ICacheService cacheService)
     {
         _loanRepository = loanRepository;
         _bookRepository = bookRepository;
         _studentRepository = studentRepository;
         _bookService = bookService;
+        _cacheService = cacheService;
     }
 
     public DataResult<List<Loan>> GetAll()
@@ -101,6 +105,11 @@ public class LoanManager : ILoanService
             _bookRepository.Update(book);
         }
 
+        // Kitap ödünç alındığında stok değişti — BookManager dışından yapılan
+        // bu değişiklik cache'e yansımaz, elle temizliyoruz.
+        await _cacheService.RemoveAsync(CacheKeys.AllBooks);
+        await _cacheService.RemoveAsync(CacheKeys.Top3Books);
+
         return new Result(true, "Kitap başarıyla kiralandı.");
     }
 
@@ -120,6 +129,9 @@ public class LoanManager : ILoanService
             book.IsAvailable = true;
             _bookRepository.Update(book);
         }
+
+        await _cacheService.RemoveAsync(CacheKeys.AllBooks);
+        await _cacheService.RemoveAsync(CacheKeys.Top3Books);
 
         return new Result(true, "Kitap başarıyla iade edildi.");
     }

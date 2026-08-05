@@ -152,6 +152,14 @@ builder.Services.AddHostedService<AuditEventConsumerService>();
 builder.Services.AddScoped<IMessageService, MessageManager>();
 builder.Services.AddScoped<IChatBotService, ChatBotManager>();
 
+// --- REDIS (Distributed Cache) ---
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = builder.Configuration["RedisSettings:ConnectionString"] ?? "localhost:6379";
+    options.InstanceName = "Kutuphane_";
+});
+builder.Services.AddScoped<ICacheService, RedisCacheService>();
+
 builder.Services.AddHttpClient();
 builder.Services.AddScoped<IAuditLogService, AuditLogManager>();
 

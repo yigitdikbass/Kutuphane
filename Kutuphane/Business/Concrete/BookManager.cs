@@ -1,4 +1,5 @@
 using Business.Abstract;
+using Core.Constants;
 using Core.DTOs;
 using Core.Entities;
 using Core.Results;
@@ -11,16 +12,29 @@ public class BookManager : IBookService
     private readonly IBookRepository _bookRepository;
     private readonly IPurchaseRepository _purchaseRepository;
     private readonly ILoanRepository _loanRepository;
+    private readonly ICacheService _cacheService;
+    private static readonly TimeSpan CacheDuration = TimeSpan.FromSeconds(60);
 
-    public BookManager(IBookRepository bookRepository, IPurchaseRepository purchaseRepository, ILoanRepository loanRepository)
+    public BookManager(IBookRepository bookRepository, IPurchaseRepository purchaseRepository, ILoanRepository loanRepository, ICacheService cacheService)
     {
         _bookRepository = bookRepository;
         _purchaseRepository = purchaseRepository;
         _loanRepository = loanRepository;
+        _cacheService = cacheService;
     }
 
-    public DataResult<List<BookDetailDto>> GetAll()
+    public async Task<DataResult<List<BookDetailDto>>> GetAll()
     {
+        // KRİTİK: GetAwaiter().GetResult() ile senkron bekletmek yerine artık
+        // gerçek "await" kullanıyoruz — eşzamanlı çok sayıda istekte (dashboard +
+        // kitap listesi + purchase + wishlist aynı anda getBooks() çağırdığında)
+        // thread pool'un tükenip isteklerin sıraya girmesini önlüyor.
+        var cached = await _cacheService.GetAsync<List<BookDetailDto>>(CacheKeys.AllBooks);
+        if (cached != null)
+        {
+            return new DataResult<List<BookDetailDto>>(cached, true, "Kitaplar (cache) başarıyla listelendi.");
+        }
+
         var books = _bookRepository.GetAll();
         var bookDetailDtos = new List<BookDetailDto>();
 
@@ -38,6 +52,8 @@ public class BookManager : IBookService
                 CategoryId = book.CategoryId ?? 0
             });
         }
+
+        await _cacheService.SetAsync(CacheKeys.AllBooks, bookDetailDtos, CacheDuration);
 
         return new DataResult<List<BookDetailDto>>(bookDetailDtos, true, "Kitaplar ve stok bilgileri başarıyla listelendi.");
     }
@@ -109,8 +125,14 @@ public class BookManager : IBookService
         return new DataResult<BookDetailDto>(dto, true, "Kitap detayları ve stok bilgisi getirildi.");
     }
 
-    public DataResult<List<BookDetailDto>> GetTop3PopularBooks()
+    public async Task<DataResult<List<BookDetailDto>>> GetTop3PopularBooks()
     {
+        var cached = await _cacheService.GetAsync<List<BookDetailDto>>(CacheKeys.Top3Books);
+        if (cached != null)
+        {
+            return new DataResult<List<BookDetailDto>>(cached, true, "En popüler 3 kitap (cache) getirildi.");
+        }
+
         // Loans tablosundan en çok geçen BookId'leri buluyoruz
         var popularBookIds = _loanRepository.GetAll()
             .GroupBy(l => l.BookId)
@@ -138,6 +160,8 @@ public class BookManager : IBookService
         var sortedBooks = popularBooks
             .OrderBy(b => popularBookIds.IndexOf(b.Id))
             .ToList();
+
+        await _cacheService.SetAsync(CacheKeys.Top3Books, sortedBooks, CacheDuration);
 
         return new DataResult<List<BookDetailDto>>(sortedBooks, true, "En popüler 3 kitap getirildi.");
     }
@@ -172,6 +196,10 @@ public class BookManager : IBookService
         }
 
         _bookRepository.Add(book);
+
+        // Yeni kitap eklendi, listeler artık bayat — cache'i temizliyoruz.
+        await _cacheService.RemoveAsync(CacheKeys.AllBooks);
+        await _cacheService.RemoveAsync(CacheKeys.Top3Books);
 
         return new Result(true, $"'{book.Title}' başarıyla kütüphaneye eklendi.");
     }
@@ -239,6 +267,9 @@ public class BookManager : IBookService
 
         _bookRepository.Update(book);
 
+        await _cacheService.RemoveAsync(CacheKeys.AllBooks);
+        await _cacheService.RemoveAsync(CacheKeys.Top3Books);
+
         return new Result(true, $"'{book.Title}' başarıyla güncellendi.");
     }
 
@@ -256,6 +287,9 @@ public class BookManager : IBookService
 
         string bookTitle = book.Title;
         _bookRepository.Delete(book);
+
+        await _cacheService.RemoveAsync(CacheKeys.AllBooks);
+        await _cacheService.RemoveAsync(CacheKeys.Top3Books);
 
         return new Result(true, $"'{bookTitle}' başarıyla silindi.");
     }
