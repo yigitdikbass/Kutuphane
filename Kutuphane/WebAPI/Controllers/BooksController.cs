@@ -24,11 +24,10 @@ namespace WebAPI.Controllers
         [HttpGet("getallBooks")]
         public async Task<IActionResult> GetAll([FromQuery] int? pageNumber, [FromQuery] int? pageSize)
         {
-            // Eğer sayfalama parametreleri gönderildiyse sayfalanmış veriyi dön
             if (pageNumber.HasValue && pageSize.HasValue)
             {
                 var pagedResult = _bookService.GetPagedList(pageNumber.Value, pageSize.Value);
-                var totalCountResult = _bookService.GetTotalCount(); // Toplam kitap sayısını dönen metot
+                var totalCountResult = _bookService.GetTotalCount();
 
                 return Ok(new
                 {
@@ -39,7 +38,6 @@ namespace WebAPI.Controllers
                 });
             }
 
-            // Parametre yoksa eskisi gibi tüm listeyi dön
             return Ok(await _bookService.GetAll());
         }
 
@@ -97,6 +95,8 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
+        
+        [Authorize(Roles = "Admin")]
         [HttpDelete("delete/Book")]
         public async Task<IActionResult> Delete(int id)
         {

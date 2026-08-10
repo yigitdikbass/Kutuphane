@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { BookService } from '../../services/book.service';
 import { CategoryService } from '../../services/category.service';
+import { AlertService } from '../../services/alert.service';
 import { BookAddUiComponent } from '../../components/book-add-ui/book-add-ui';
 
 @Component({
@@ -28,6 +29,7 @@ export class BookAddPageComponent implements OnInit {
   constructor(
     private bookService: BookService,
     private categoryService: CategoryService,
+    private alertService: AlertService,
     private router: Router
   ) {}
 
@@ -84,14 +86,14 @@ export class BookAddPageComponent implements OnInit {
     }
 
     this.bookService.addBook(formData).subscribe({
-      next: () => {
-        alert('Kitap başarıyla ve içeriğiyle birlikte eklendi!');
+      next: async () => {
+        await this.alertService.success('Kitap başarıyla ve içeriğiyle birlikte eklendi!');
         this.router.navigate(['/dashboard/books']);
       },
       error: (err) => {
         console.error('Kitap eklenirken detaylı hata:', err);
         const errorMsg = err.error?.message || err.message || 'Kitap eklenemedi.';
-        alert(errorMsg);
+        this.alertService.error(errorMsg);
       }
     });
   }

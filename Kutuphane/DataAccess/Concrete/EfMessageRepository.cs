@@ -15,7 +15,6 @@ public class EfMessageRepository : IMessageRepository
 
     public List<Message> GetAll(Expression<Func<Message, bool>> filter = null)
     {
-        // Eğer filtre gönderilmemişse tümünü getir, gönderilmişse filtreleyip getir
         return filter == null
             ? _context.Messages.ToList()
             : _context.Messages.Where(filter).ToList();

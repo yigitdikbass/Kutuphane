@@ -37,8 +37,7 @@ export class YSidebarComponent implements OnInit, OnDestroy {
   }
 
   onLogout(): void {
-    // Artık AuthService.logout() kullanıyoruz — token, role ve userId'yi
-    // tek yerden temizliyor (öncesinde burada sadece token siliniyordu).
+   
     this.authService.logout();
   }
 

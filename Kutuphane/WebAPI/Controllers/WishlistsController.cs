@@ -17,6 +17,8 @@ public class WishlistsController : ControllerBase
         _wishlistService = wishlistService;
     }
 
+
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -27,10 +29,9 @@ public class WishlistsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize]
+    [Authorize] 
     public async Task<IActionResult> Add([FromBody] WishlistCreateDto wishlistDto)
     {
-        // Token içerisinden (Claim'lerden) kullanıcının ID'sini (NameIdentifier veya sub) güvenle çekiyoruz
         string userIdClaim = User?.FindFirst(ClaimTypes.NameIdentifier)?.Value
                           ?? User?.FindFirst("sub")?.Value
                           ?? User?.FindFirst("UserId")?.Value
@@ -41,7 +42,6 @@ public class WishlistsController : ControllerBase
             return BadRequest(new { success = false, message = "Kullanıcı kimliği (ID) token içerisinde bulunamadı." });
         }
 
-        // Bulduğumuz ID'yi DTO'ya atıyoruz
         wishlistDto.StudentId = studentId;
 
         var result = await _wishlistService.AddAsync(wishlistDto);
@@ -50,6 +50,8 @@ public class WishlistsController : ControllerBase
         return BadRequest(result);
     }
 
+ 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

@@ -1,4 +1,4 @@
-using Core.Entities; // User burada olduðu için bu namespace þart
+using Core.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Concrete;
@@ -13,11 +13,11 @@ public class LibraryDbContext : DbContext
     public DbSet<Student> Students { get; set; }
     public DbSet<Loan> Loans { get; set; }
     public DbSet<User> Users { get; set; }
-    public DbSet<Purchase> Purchases { get; set; } // Satýn alma tablosu eklendi
+    public DbSet<Purchase> Purchases { get; set; } 
     public DbSet<Category> Categories { get; set; }
     public DbSet<Message> Messages { get; set; }
     public DbSet<AuditLog> AuditLogs { get; set; }
-    public DbSet<Wishlist> Wishlists { get; set; } // Ýstek listesi tablosu eklendi
+    public DbSet<Wishlist> Wishlists { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -25,10 +25,10 @@ public class LibraryDbContext : DbContext
         modelBuilder.Entity<Book>().ToTable("Books");
         modelBuilder.Entity<Loan>().ToTable("Loans");
         modelBuilder.Entity<User>().ToTable("Users");
-        modelBuilder.Entity<Purchase>().ToTable("Purchases"); // Satýn alma tablo konfigürasyonu eklendi
+        modelBuilder.Entity<Purchase>().ToTable("Purchases"); 
         modelBuilder.Entity<Category>().ToTable("Categories");
         modelBuilder.Entity<Message>().ToTable("Messages");
         modelBuilder.Entity<AuditLog>().ToTable("AuditLogs");
-        modelBuilder.Entity<Wishlist>().ToTable("Wishlists"); // Ýstek listesi tablo konfigürasyonu eklendi
+        modelBuilder.Entity<Wishlist>().ToTable("Wishlists"); 
     }
 }

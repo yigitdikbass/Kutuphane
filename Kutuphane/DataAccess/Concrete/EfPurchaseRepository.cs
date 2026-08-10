@@ -20,7 +20,8 @@ public class EfPurchaseRepository : IPurchaseRepository
 
     public Purchase? GetById(int id)
     {
-        return _context.Purchases.FirstOrDefault(p => p.Id == id);
+       
+        return _context.Purchases.Include(p => p.Book).FirstOrDefault(p => p.Id == id);
     }
 
     public List<Purchase> GetByBookId(int bookId)

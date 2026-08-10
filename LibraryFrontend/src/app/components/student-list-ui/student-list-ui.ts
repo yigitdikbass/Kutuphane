@@ -11,5 +11,5 @@ import { YTableComponent } from '../y-table/y-table';
 export class StudentListUiComponent {
   @Input() students: any[] = [];
   @Input() errorMessage: string = '';
-  @Input() columns: any[] = []; // 👈 Bu satır eksikti, ekliyoruz
+  @Input() columns: any[] = []; 
 }

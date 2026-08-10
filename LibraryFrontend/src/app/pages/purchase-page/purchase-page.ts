@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PurchaseService } from '../../services/purchase.service';
 import { BookService } from '../../services/book.service';
+import { AlertService } from '../../services/alert.service';
 import { PurchaseDetail } from '../../models/purchase.model';
 import { Book } from '../../models/book.model';
 import { PurchaseAddUiComponent } from '../../components/purchase-add-ui/purchase-add-ui';
@@ -23,7 +24,8 @@ export class PurchasePageComponent implements OnInit {
 
   constructor(
     private purchaseService: PurchaseService,
-    private bookService: BookService
+    private bookService: BookService,
+    private alertService: AlertService
   ) {}
 
   ngOnInit(): void {
@@ -48,10 +50,10 @@ export class PurchasePageComponent implements OnInit {
   handleAddPurchase(purchaseData: any) {
     this.purchaseService.addPurchase(purchaseData).subscribe((res: any) => {
       if (res.success) {
-        alert(res.message);
+        this.alertService.success(res.message);
         this.loadPurchases();
       } else {
-        alert(res.message);
+        this.alertService.error(res.message);
       }
     });
   }

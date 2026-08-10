@@ -13,7 +13,7 @@ public class EfBookRepository : IBookRepository
 
     public List<Book> GetAll() => _context.Books.ToList();
 
-    public Book GetById(int id) => _context.Books.FirstOrDefault(b => b.Id == id);
+    public Book? GetById(int id) => _context.Books.FirstOrDefault(b => b.Id == id);
 
     public void Add(Book book)
     {

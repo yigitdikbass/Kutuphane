@@ -19,7 +19,7 @@ public class AuditLogManager : IAuditLogService
     {
         var auditLog = new AuditLog
         {
-            UserEmail = string.IsNullOrEmpty(userEmail) ? "Anonym/System" : userEmail,
+            UserEmail = string.IsNullOrEmpty(userEmail) ? "Anonim/Sistem" : userEmail,
             Action = action,
             Details = details,
             IpAddress = string.IsNullOrEmpty(ipAddress) ? "N/A" : ipAddress,

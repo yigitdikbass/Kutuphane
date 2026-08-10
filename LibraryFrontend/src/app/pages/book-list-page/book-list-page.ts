@@ -6,6 +6,7 @@ import { BookService } from '../../services/book.service';
 import { CategoryService } from '../../services/category.service';
 import { LoanService } from '../../services/loan.service';
 import { WishlistService } from '../../services/wishlist.service';
+import { AlertService } from '../../services/alert.service';
 import { Book } from '../../models/book.model';
 import { BookListUiComponent } from '../../components/book-list-ui/book-list-ui';
 import { YModalComponent } from '../../components/y-modal/y-modal';
@@ -46,6 +47,7 @@ export class BookListPageComponent implements OnInit {
     private categoryService: CategoryService,
     private loanService: LoanService,
     private wishlistService: WishlistService,
+    private alertService: AlertService,
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {}
@@ -69,10 +71,6 @@ export class BookListPageComponent implements OnInit {
           const bookList = response.data || response;
           this.books = [...bookList];
           this.totalCount = response.totalCount || bookList.length;
-          // KRİTİK: withEventReplay() ile birlikte, özellikle route üzerinden
-          // yeniden mount olan component'lerde click sonrası veri güncellense
-          // bile ekran otomatik yenilenmiyordu (önceki/sonraki butonları
-          // "çalışmıyormuş" gibi görünüyordu). Elle tetikleyip garantiye alıyoruz.
           this.cdr.detectChanges();
         },
         error: (err) => {
@@ -110,9 +108,6 @@ export class BookListPageComponent implements OnInit {
     }
   }
 
-  // Filtre/arama aktifse elimizdeki allBooks üzerinden sadece tekrar
-  // filtreleyip sayfalıyoruz — gereksiz yere backend'e tekrar gitmiyoruz.
-  // Filtre yoksa (normal sayfalama modu) backend'den o sayfayı çekiyoruz.
   private reloadCurrentView() {
     if (!this.searchTerm.trim() && !this.selectedCategory) {
       this.loadBooks();
@@ -133,12 +128,12 @@ export class BookListPageComponent implements OnInit {
 
     this.wishlistService.addWishlist(wishlistData).subscribe({
       next: (response) => {
-        alert('Kitap isteğiniz başarıyla admin paneline gönderildi!');
+        this.alertService.success('Kitap isteğiniz başarıyla admin paneline gönderildi!');
         this.searchTerm = '';
       },
       error: (err) => {
         console.error('İstek gönderilirken hata oluştu:', err);
-        alert('İstek gönderilemedi.');
+        this.alertService.error('İstek gönderilemedi.');
       }
     });
   }
@@ -160,10 +155,6 @@ export class BookListPageComponent implements OnInit {
         return matchesSearch && matchesCategory;
       });
 
-      // KRİTİK: toplam sayı filtrelenmiş TÜM sonuçlara göre hesaplanıyor,
-      // ama ekrana sadece o anki sayfaya (pageNumber/pageSize) düşen kısmı
-      // gösteriyoruz — önceden "filtered" doğrudan atanıyordu, sayfalama
-      // arama/filtre aktifken hiç işlemiyordu.
       this.totalCount = filtered.length;
       const startIndex = (this.pageNumber - 1) * this.pageSize;
       this.books = filtered.slice(startIndex, startIndex + this.pageSize);
@@ -234,13 +225,13 @@ export class BookListPageComponent implements OnInit {
 
     this.loanService.borrowBook(loanData).subscribe({
       next: () => {
-        alert('Kitap başarıyla ödünç alındı!');
+        this.alertService.success('Kitap başarıyla ödünç alındı!');
         this.closeModal();
         this.loadBooks();
       },
       error: (err) => {
         console.error('Ödünç alma hatası:', err);
-        alert(err.error?.message || 'Kitap ödünç alınırken bir hata oluştu.');
+        this.alertService.error(err.error?.message || 'Kitap ödünç alınırken bir hata oluştu.');
       }
     });
   }
@@ -289,14 +280,14 @@ export class BookListPageComponent implements OnInit {
 
     this.bookService.updateBook(updateData).subscribe({
       next: () => {
-        alert('Kitap başarıyla güncellendi!');
+        this.alertService.success('Kitap başarıyla güncellendi!');
         this.closeUpdateModal();
         this.selectedFileForUpdate = null;
         this.loadBooks();
       },
       error: (err) => {
         console.error('Güncelleme hatası:', err);
-        alert(err.error?.message || 'Kitap güncellenirken bir hata oluştu.');
+        this.alertService.error(err.error?.message || 'Kitap güncellenirken bir hata oluştu.');
       }
     });
   }

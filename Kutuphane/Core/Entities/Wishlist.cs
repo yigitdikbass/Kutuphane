@@ -6,7 +6,7 @@ public class Wishlist
     public int StudentId { get; set; }
     public Student? Student { get; set; }
 
-    public string BookTitle { get; set; } // Kitap adı
-    public string Author { get; set; }     // Yazar (isteğe bağlı veya 'Belirtilmemiş')
+    public string BookTitle { get; set; }
+    public string Author { get; set; }     
     public DateTime AddedDate { get; set; } = DateTime.Now;
 }

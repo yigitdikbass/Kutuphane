@@ -1,5 +1,4 @@
 ﻿using Business.Abstract;
-using Business.Concrete;
 using Core.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,25 +17,24 @@ public class LoansController : ControllerBase
         _loanService = loanService;
     }
 
-    [Authorize] // Sadece giri� yapm�� kullan�c�lar �d�n� alabilir
+    [Authorize] 
     [HttpPost("addLoan")]
     public async Task<IActionResult> Add(LoanCreateDto loanDto)
     {
-        // JWT Token i�erisinden giri� yapan kullan�c�n�n ID'sini g�venli bir �ekilde al�yoruz
         var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        if (userIdClaim == null)
+
+        if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
             return Unauthorized(new { message = "Kullanıcı kimliği doğrulanamadı." });
 
-        int userId = int.Parse(userIdClaim);
-
-        // Asenkron metodu await ile �a��r�yoruz
         var result = await _loanService.AddWithUserIdAsync(userId, loanDto);
         return result.Success ? Ok(result) : BadRequest(result);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet("getallLoans")]
     public IActionResult GetAll() => Ok(_loanService.GetAll());
 
+    [Authorize(Roles = "Admin")]
     [HttpGet("getalldetailedLoans")]
     public IActionResult GetAllDetailed() => Ok(_loanService.GetAllDetailed());
 
@@ -44,7 +42,6 @@ public class LoansController : ControllerBase
     [HttpGet("getmyactiveloans")]
     public IActionResult GetMyActiveLoans()
     {
-        // Token i�inden giri� yapan kullan�c�n�n ID'sini (nameid) g�venli bir �ekilde al�yoruz
         var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (int.TryParse(userIdString, out int studentId))
         {
@@ -53,16 +50,33 @@ public class LoansController : ControllerBase
         }
         return BadRequest(new { Success = false, Message = "Kullanıcı kimliği doğrulanamadı" });
     }
+
+    [Authorize(Roles = "Admin")]
     [HttpGet("getoverdueLoans")]
     public IActionResult GetOverdueLoans() => Ok(_loanService.GetOverdueLoans());
 
+    [Authorize]
     [HttpPost("return/Loan")]
     public async Task<IActionResult> ReturnBook(int loanId)
     {
+       
+        if (!User.IsInRole("Admin"))
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int studentId))
+                return Unauthorized(new { message = "Kullanıcı kimliği doğrulanamadı." });
+
+            var activeLoans = _loanService.GetActiveLoansByStudentId(studentId);
+            bool ownsLoan = activeLoans.Data?.Any(l => l.Id == loanId) ?? false;
+            if (!ownsLoan)
+                return Forbid();
+        }
+
         var result = await _loanService.ReturnBookAsync(loanId);
         return result.Success ? Ok(result) : BadRequest(result);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("delete/Loan")]
     public async Task<IActionResult> Delete(int loanId)
     {

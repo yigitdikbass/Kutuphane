@@ -1,8 +1,7 @@
 ﻿using Core.Entities;
-using DataAccess.Concrete;
+using DataAccess.Abstract;
 
-using System.Collections.Generic;
-using System.Linq;
+namespace DataAccess.Concrete;
 
 public class EfCategoryRepository : ICategoryRepository
 {
@@ -18,7 +17,7 @@ public class EfCategoryRepository : ICategoryRepository
         return _context.Categories.ToList();
     }
 
-    public Category GetById(int id)
+    public Category? GetById(int id)
     {
         return _context.Categories.Find(id);
     }

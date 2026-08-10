@@ -31,17 +31,17 @@ public class WishlistManager : IWishlistService
         return new DataResult<List<WishlistDetailDto>>(result, true, "İstek listesi başarıyla getirildi.");
     }
 
-    public async Task<Result> AddAsync(WishlistCreateDto wishlistDto)
+    public Task<Result> AddAsync(WishlistCreateDto wishlistDto)
     {
         if (string.IsNullOrWhiteSpace(wishlistDto.BookTitle))
-            return new Result(false, "Kitap adı boş olamaz.");
+            return Task.FromResult(new Result(false, "Kitap adı boş olamaz."));
 
         // Aynı öğrencinin aynı isimli kitabı tekrar istek atmasını önleme
         var existing = _wishlistRepository.GetAll()
             .FirstOrDefault(w => w.StudentId == wishlistDto.StudentId && w.BookTitle.ToLower() == wishlistDto.BookTitle.ToLower());
 
         if (existing != null)
-            return new Result(false, "Bu kitabı zaten istek listesine eklediniz.");
+            return Task.FromResult(new Result(false, "Bu kitabı zaten istek listesine eklediniz."));
 
         var wishlist = new Wishlist
         {
@@ -52,16 +52,16 @@ public class WishlistManager : IWishlistService
         };
 
         _wishlistRepository.Add(wishlist);
-        return new Result(true, "Kitap istek listesine eklendi.");
+        return Task.FromResult(new Result(true, "Kitap istek listesine eklendi."));
     }
 
-    public async Task<Result> DeleteAsync(int id)
+    public Task<Result> DeleteAsync(int id)
     {
         var wishlist = _wishlistRepository.GetById(id);
         if (wishlist == null)
-            return new Result(false, "İstek listesinde silinecek kayıt bulunamadı.");
+            return Task.FromResult(new Result(false, "İstek listesinde silinecek kayıt bulunamadı."));
 
         _wishlistRepository.Delete(wishlist);
-        return new Result(true, "Kitap istek listesinden çıkarıldı.");
+        return Task.FromResult(new Result(true, "Kitap istek listesinden çıkarıldı."));
     }
 }

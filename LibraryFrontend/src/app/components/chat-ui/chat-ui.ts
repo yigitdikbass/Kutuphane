@@ -41,7 +41,6 @@ export class ChatUiComponent implements OnInit, OnDestroy {
     this.loadStudents();
 
     // 4. Anlık gelen mesajları dinle
-    // 4. Anlık gelen mesajları dinle
 this.messageSub = this.chatService.currentMessage$.subscribe(message => {
   if (message) {
     if (

@@ -15,5 +15,5 @@ export class BookAddUiComponent {
   @Input() categories: any[] = []; 
   @Output() save = new EventEmitter<void>();
   @Output() fileSelected = new EventEmitter<any>();
-  @Output() contentFileSelected = new EventEmitter<any>(); // 👈 Eklendi
+  @Output() contentFileSelected = new EventEmitter<any>(); 
 }

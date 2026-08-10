@@ -31,7 +31,10 @@ public class JwtHelper : ITokenHelper
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(claims),
-            Expires = DateTime.Now.AddDays(1),
+            // KRİTİK: JWT standardının "exp" claim'i UTC bekler. DateTime.Now
+            // kullanmak, sunucu farklı bir timezone'a taşındığında token
+            // sürelerinin beklenenden erken/geç dolmasına yol açar.
+            Expires = DateTime.UtcNow.AddDays(1),
             SigningCredentials = creds,
             Issuer = tokenOptionsSection["Issuer"],
             Audience = tokenOptionsSection["Audience"]

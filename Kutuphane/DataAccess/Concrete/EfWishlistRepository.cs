@@ -2,7 +2,7 @@
 using DataAccess.Abstract;
 using Microsoft.EntityFrameworkCore;
 
-namespace DataAccess.Concrete.EntityFramework;
+namespace DataAccess.Concrete;
 
 public class EfWishlistRepository : IWishlistRepository
 {
@@ -13,7 +13,6 @@ public class EfWishlistRepository : IWishlistRepository
         _context = context;
     }
 
-    // Repository doğrudan Entity listesi döner (DTO dönüşü Business katmanında yapılır)
     public List<Wishlist> GetAll()
     {
         return _context.Wishlists

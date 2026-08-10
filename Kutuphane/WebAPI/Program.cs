@@ -12,7 +12,6 @@ using WebAPI.Middleware;
 using WebAPI.Controllers;
 using WebAPI.Services;
 using Serilog;
-using DataAccess.Concrete.EntityFramework; // 👈 1. Serilog namespace'i eklendi
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,14 +56,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(securityKey))
         };
 
-        // SignalR üzerinden gelen bağlantılarda token'ı QueryString'den yakalamak için:
         options.Events = new JwtBearerEvents
         {
             OnMessageReceived = context =>
             {
                 var accessToken = context.Request.Query["access_token"];
 
-                // İstek gelen path /chathub ile başlıyorsa token'ı query'den alıp işleme sok
                 var path = context.HttpContext.Request.Path;
                 if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/chathub"))
                 {
@@ -107,14 +104,21 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 builder.Services.AddRateLimiter(options =>
-    options.AddFixedWindowLimiter("RateLimiter", opt =>
-    {
-        opt.PermitLimit = 5;
-        opt.Window = TimeSpan.FromSeconds(10);
-        opt.QueueProcessingOrder = System.Threading.RateLimiting.QueueProcessingOrder.OldestFirst;
-        opt.QueueLimit = 2;
-    })
-);
+{
+   
+    options.AddPolicy("RateLimiter", httpContext =>
+        System.Threading.RateLimiting.RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.User?.Identity?.Name
+                          ?? httpContext.Connection.RemoteIpAddress?.ToString()
+                          ?? "anonim",
+            factory: _ => new System.Threading.RateLimiting.FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 60,
+                Window = TimeSpan.FromSeconds(10),
+                QueueProcessingOrder = System.Threading.RateLimiting.QueueProcessingOrder.OldestFirst,
+                QueueLimit = 10
+            }));
+});
 
 // --- REPOSITORY (DataAccess) KAYITLARI ---
 builder.Services.AddScoped<IBookRepository, EfBookRepository>();
@@ -136,7 +140,6 @@ builder.Services.AddScoped<IPurchaseRepository, EfPurchaseRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryManager>();
 builder.Services.AddScoped<ICategoryRepository, EfCategoryRepository>();
 
-builder.Services.AddScoped<IStockTrackingDal, EfStockTrackingDal>();
 builder.Services.AddHostedService<StockCheckBackgroundService>();
 
 builder.Services.AddScoped<IMessageRepository, EfMessageRepository>();

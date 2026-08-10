@@ -6,9 +6,7 @@ using System.Text.Json;
 
 namespace Business.Concrete;
 
-// Singleton olarak kayıtlı: Confluent.Kafka'nın IProducer'ı thread-safe'tir
-// ve tek bir örnek üzerinden tüm uygulama boyunca paylaşılması önerilir.
-// Program.cs → builder.Services.AddSingleton<IAuditEventProducer, KafkaAuditEventProducer>();
+
 public class KafkaAuditEventProducer : IAuditEventProducer, IDisposable
 {
     private readonly IProducer<Null, string> _producer;
@@ -36,8 +34,7 @@ public class KafkaAuditEventProducer : IAuditEventProducer, IDisposable
 
         string payload = JsonSerializer.Serialize(auditEvent);
 
-        // Kafka'ya yazma başarısız olsa bile ana işlemi (login, kitap ekleme vb.)
-        // engellememesi için hatayı yutup logluyoruz; audit log kritik yol değildir.
+       
         try
         {
             await _producer.ProduceAsync(_topic, new Message<Null, string> { Value = payload });

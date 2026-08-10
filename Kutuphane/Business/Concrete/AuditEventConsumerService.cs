@@ -9,9 +9,7 @@ using System.Text.Json;
 
 namespace Business.Concrete;
 
-// Projedeki TÜM audit olaylarının (login, kitap ekleme, ödünç alma, CDC
-// tabanlı değişiklikler, vs.) DB'ye yazıldığı tek nokta. IAuditEventProducer
-// üzerinden kim yayınlarsa yayınlasın, buraya düşer.
+
 public class AuditEventConsumerService : BackgroundService
 {
     private readonly string _bootstrapServers;
@@ -45,6 +43,7 @@ public class AuditEventConsumerService : BackgroundService
         };
 
         using var consumer = new ConsumerBuilder<Null, string>(config).Build();
+       
         consumer.Subscribe(_topic);
 
         await Task.Run(() =>
@@ -78,9 +77,7 @@ public class AuditEventConsumerService : BackgroundService
                     }
                     catch (Exception ex)
                     {
-                        // KRİTİK: Yakalanmayan bir hata bu BackgroundService'i çökertip
-                        // .NET'in varsayılan davranışıyla (StopHost) tüm API'yi kapatabilir.
-                        // Tek bir olayın DB'ye yazılamaması yüzünden API çökmemeli.
+                      
                         _logger.LogError(ex, "Audit event işlenirken beklenmeyen hata (atlanıyor)");
                     }
                 }

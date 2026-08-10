@@ -1,7 +1,7 @@
-﻿using Business.Abstract; // ICategoryService'in olduğu namespace
+﻿using Business.Abstract;
 using Microsoft.AspNetCore.Mvc;
 
-namespace WebAPI.Controllers // Kendi Controller namespace'ine göre ayarla
+namespace WebAPI.Controllers 
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -14,7 +14,6 @@ namespace WebAPI.Controllers // Kendi Controller namespace'ine göre ayarla
             _categoryService = categoryService;
         }
 
-        // Angular tarafındaki getCategories() metodunun istek attığı endpoint: api/categories/getallCategories
         [HttpGet("getallCategories")]
         public async Task<IActionResult> GetAll()
         {

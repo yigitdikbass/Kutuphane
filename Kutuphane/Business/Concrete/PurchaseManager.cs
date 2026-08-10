@@ -4,6 +4,7 @@ using Core.DTOs;
 using Core.Entities;
 using Core.Results;
 using DataAccess.Abstract;
+using DataAccess.Concrete;
 
 namespace Business.Concrete;
 
@@ -12,12 +13,14 @@ public class PurchaseManager : IPurchaseService
     private readonly IPurchaseRepository _purchaseRepository;
     private readonly IBookRepository _bookRepository;
     private readonly ICacheService _cacheService;
+    private readonly LibraryDbContext _context;
 
-    public PurchaseManager(IPurchaseRepository purchaseRepository, IBookRepository bookRepository, ICacheService cacheService)
+    public PurchaseManager(IPurchaseRepository purchaseRepository, IBookRepository bookRepository, ICacheService cacheService, LibraryDbContext context)
     {
         _purchaseRepository = purchaseRepository;
         _bookRepository = bookRepository;
         _cacheService = cacheService;
+        _context = context;
     }
 
     public DataResult<List<PurchaseDetailDto>> GetAll()
@@ -63,29 +66,37 @@ public class PurchaseManager : IPurchaseService
         if (book == null)
             return new Result(false, "Satın alımı yapılmaya çalışılan kitap sistemde bulunamadı.");
 
-        // 1. Satın alma kaydını oluştur
-        var purchase = new Purchase
+        
+       
+        try
         {
-            BookId = purchaseDto.BookId,
-            Quantity = purchaseDto.Quantity,
-            UnitPrice = 1,
-            Supplier = purchaseDto.Supplier,
-            PurchaseDate = DateTime.Now
-        };
+            var purchase = new Purchase
+            {
+                BookId = purchaseDto.BookId,
+                Quantity = purchaseDto.Quantity,
+                UnitPrice = 1,
+                Supplier = purchaseDto.Supplier,
+                PurchaseDate = DateTime.Now
+            };
 
-        _purchaseRepository.Add(purchase);
+            _purchaseRepository.Add(purchase);
 
-        // 2. Kitabın stoğunu gelen miktar kadar artır
-        book.Stock += purchaseDto.Quantity;
-        _bookRepository.Update(book);
+            book.Stock += purchaseDto.Quantity;
+            _bookRepository.Update(book);
 
-        // Stok değişti — BookManager dışından yapılan bu değişiklik cache'e
-        // yansımaz, elle temizliyoruz.
+           
+        }
+        catch
+        {
+            
+            throw;
+        }
+
+        
         await _cacheService.RemoveAsync(CacheKeys.AllBooks);
         await _cacheService.RemoveAsync(CacheKeys.Top3Books);
 
-        // Not: Purchases tablosuna bu kayıt eklendiğinde, CDC bunu yakalayacak 
-        // ve KafkaConsumerService üzerinden otomatik olarak loglayacaktır!
+      
 
         return new Result(true, $"{purchaseDto.Quantity} adet kitap başarıyla satın alındı ve stoklara eklendi.");
     }

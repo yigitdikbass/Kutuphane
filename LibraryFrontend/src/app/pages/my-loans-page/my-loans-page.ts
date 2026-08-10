@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LoanService } from '../../services/loan.service';
+import { AlertService } from '../../services/alert.service';
 
 @Component({
   selector: 'app-my-loans-page',
@@ -15,7 +16,10 @@ export class MyLoansPageComponent implements OnInit {
   readingBookContent: string = '';
   readingBookTitle: string = '';
 
-  constructor(private loanService: LoanService) {}
+  constructor(
+    private loanService: LoanService,
+    private alertService: AlertService
+  ) {}
 
   ngOnInit(): void {
     this.loadMyActiveLoans();
@@ -27,17 +31,20 @@ export class MyLoansPageComponent implements OnInit {
     this.isReaderOpen = true;
   }
 
-  returnBook(loanId: number) {
-    if (confirm('Bu kitabı erken iade etmek istediğinize emin misiniz?')) {
-      this.loanService.returnBookLoan(loanId).subscribe({
-        next: (res) => {
-          this.loadMyActiveLoans();
-        },
-        error: (err) => {
-          this.errorMessage = err.error?.message || 'İade işlemi başarısız oldu.';
-        }
-      });
-    }
+  async returnBook(loanId: number) {
+    const onaylandi = await this.alertService.confirm('Bu kitabı erken iade etmek istediğinize emin misiniz?');
+    if (!onaylandi) return;
+
+    this.loanService.returnBookLoan(loanId).subscribe({
+      next: (res) => {
+        this.alertService.success('Kitap başarıyla iade edildi!');
+        this.loadMyActiveLoans();
+      },
+      error: (err) => {
+        this.errorMessage = err.error?.message || 'İade işlemi başarısız oldu.';
+        this.alertService.error(this.errorMessage);
+      }
+    });
   }
 
   loadMyActiveLoans() {

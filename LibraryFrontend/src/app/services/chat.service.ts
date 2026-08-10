@@ -2,6 +2,7 @@ import { Injectable, NgZone } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { AuthService } from './auth.service';
 
 export interface MessageDto {
   id: number;
@@ -21,7 +22,7 @@ export class ChatService {
 
   private apiUrl = 'https://localhost:7027/api/messages';
 
-  constructor(private http: HttpClient, private ngZone: NgZone) {}
+  constructor(private http: HttpClient, private ngZone: NgZone, private authService: AuthService) {}
 
   // 1. SignalR Bağlantısını Başlatma ve E-posta Kaydı
   public startConnection(email: string) {
@@ -44,12 +45,7 @@ export class ChatService {
 
     // Sunucudan mesaj geldiğinde tetiklenecek dinleyici
     this.hubConnection.on('ReceiveMessage', (message: MessageDto) => {
-      // KRİTİK: SignalR callback'i SSR + withEventReplay() ile bazen
-      // Angular'ın zone'unun dışında çalışıyor, bu yüzden mesaj geldiğinde
-      // component ekranı otomatik güncellenmiyordu (chat-ui.ts'te elle
-      // cdr.detectChanges() çağırmak zorunda kalınmıştı). ngZone.run() ile
-      // bunu artık zorla Angular zone'una sokuyoruz, her component ayrı
-      // ayrı manuel change detection tetiklemek zorunda kalmıyor.
+     
       this.ngZone.run(() => {
         this.messageSource.next(message);
       });
@@ -69,7 +65,7 @@ export class ChatService {
 
   // 3. Geçmiş Mesajları Çekme (HTTP GET)
   public getMessageHistory(user1: string, user2: string): Observable<MessageDto[]> {
-    return this.http.get<MessageDto[]>(`${this.apiUrl}/history?user1=${user1}&user2=${user2}`);
+    return this.http.get<MessageDto[]>(`${this.apiUrl}/history?user1=${user1}&user2=${user2}`,this.authService.getHeaders());
   }
 
   public askChatBot(message: string): Observable<any> {

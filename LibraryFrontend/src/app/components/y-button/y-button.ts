@@ -10,6 +10,6 @@ import { CommonModule } from '@angular/common';
 export class YButtonComponent {
   @Input() type: 'button' | 'submit' | 'reset' = 'button';
   @Input() disabled: boolean = false;
-  @Input() backgroundColor: string = '#2563eb'; // <-- Dışarıdan renk almak için input ekledik (Varsayılan: Mavi)
+  @Input() backgroundColor: string = '#2563eb'; 
   @Output() onClick = new EventEmitter<Event>();
 }

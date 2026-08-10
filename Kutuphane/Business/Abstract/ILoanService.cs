@@ -1,7 +1,6 @@
 using Core.DTOs;
 using Core.Entities;
 using Core.Results;
-using Core.Results;
 
 namespace Business.Abstract;
 
@@ -15,4 +14,5 @@ public interface ILoanService
     Task<Result> ReturnBookAsync(int loanId);
     Task<Result> DeleteAsync(int loanId);
     DataResult<List<LoanDetailDto>> GetActiveLoansByStudentId(int studentId);
+    Task<DataResult<int>> BorrowBookAsync(int studentId, int bookId, DateTime dueDate);
 }

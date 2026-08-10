@@ -2,6 +2,7 @@
 using Core.Constants;
 using Core.Entities;
 using Core.Results;
+using DataAccess.Abstract;
 
 public class CategoryManager : ICategoryService
 {
@@ -17,12 +18,7 @@ public class CategoryManager : ICategoryService
 
     public async Task<DataResult<List<Category>>> GetAll()
     {
-        // Kategoriler neredeyse hiç değişmediği için uzun TTL (30 dk) kullanıyoruz.
-        // Sistemde şu an kategori ekleme/silme akışı olmadığı için invalidation
-        // gerekmiyor; ileride eklenirse buraya da RemoveAsync eklenmeli.
-        // KRİTİK: GetAwaiter().GetResult() ile senkron bekletmek yerine artık
-        // gerçek "await" kullanıyoruz — bu, Redis'e giden istek boyunca thread'i
-        // bloke etmiyor, eşzamanlı isteklerde thread pool tükenmesini önlüyor.
+       
         var cached = await _cacheService.GetAsync<List<Category>>(CacheKeys.AllCategories);
         if (cached != null)
         {

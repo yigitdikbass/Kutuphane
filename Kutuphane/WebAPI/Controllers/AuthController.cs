@@ -27,8 +27,7 @@ public class AuthController : ControllerBase
         var userToLogin = _authService.Login(dto);
         if (!userToLogin.Success)
         {
-            // Artık DB'ye direkt yazmıyoruz, Kafka'ya publish ediyoruz.
-            // DB'ye yazma işini AuditEventConsumerService yapacak.
+            
             await _auditEventProducer.PublishAsync("Login Failed", $"Başarısız giriş denemesi - E-posta: {dto.Email}", dto.Email, ipAddress);
             return BadRequest(userToLogin.Message);
         }

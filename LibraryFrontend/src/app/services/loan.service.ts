@@ -15,15 +15,14 @@ export class LoanService {
     return this.http.post<any>(`${this.apiUrl}/Loans/addLoan`, loanDto, this.authService.getHeaders());
   }
 
-  // Not: eski LibraryService'te borrowBook() ve addLoan() birebir aynı
-  // endpoint'e (aynı body şekliyle) istek atıyordu — tekrarı kaldırıp
-  // borrowBook'u addLoan'a yönlendiriyorum, davranış değişmiyor.
   borrowBook(loanData: any): Observable<any> {
     return this.addLoan(loanData);
   }
 
+  // Hatalı olan mevcut hali (Header gitmiyor):
+  // Düzeltilmiş advanced hali:
   getLoans(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/Loans/getalldetailedLoans`);
+    return this.http.get<any[]>(`${this.apiUrl}/Loans/getalldetailedLoans`, this.authService.getHeaders());
   }
 
   getDetailedLoans(): Observable<any> {

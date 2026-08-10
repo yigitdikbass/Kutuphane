@@ -3,8 +3,8 @@ using Core.DTOs;
 using Core.Entities;
 using Core.Results;
 using DataAccess.Abstract;
-using Core.Security.Hashing; // HashingHelper için doğru namespace'i eklediğinden emin ol
-using System.Transactions;   // TransactionScope için gerekli kütüphane
+using Core.Security.Hashing;
+using System.Transactions;
 
 namespace Business.Concrete;
 
@@ -12,7 +12,7 @@ public class StudentManager : IStudentService
 {
     private readonly IStudentRepository _studentRepository;
     private readonly ILoanRepository _loanRepository;
-    private readonly IUserRepository _userRepository; // 👈 readonly eklendi
+    private readonly IUserRepository _userRepository;
 
     public StudentManager(IStudentRepository studentRepository, ILoanRepository loanRepository, IUserRepository userRepository)
     {
@@ -38,35 +38,34 @@ public class StudentManager : IStudentService
 
     public Result Add(StudentCreateDto studentDto)
     {
-        // 1. E-posta kontrolü
         if (_userRepository.GetByEmail(studentDto.Email) != null)
             return new Result(false, "Bu e-posta zaten kayıtlı.");
 
-        // Transaction başlatıyoruz. Bu blok içindeki tüm işlemler ya hep beraber başarılı olur ya da iptal edilir.
         try
         {
-            using (var transactionScope = new TransactionScope())
+            // İzolasyon seviyesini açıkça ReadCommitted olarak belirtiyoruz —
+            // TransactionScope'un varsayılanı (Serializable) burada gereğinden
+            // ağır, gereksiz kilitlenmelere yol açabilir.
+            using (var transactionScope = new TransactionScope(
+                TransactionScopeOption.Required,
+                new TransactionOptions { IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted }))
             {
-                // 2. Şifreyi hashle
                 byte[] passwordHash, passwordSalt;
                 HashingHelper.CreatePasswordHash(studentDto.Password, out passwordHash, out passwordSalt);
 
-                // 3. User tablosuna kaydet
                 var user = new User
                 {
                     Email = studentDto.Email,
                     PasswordHash = passwordHash,
                     PasswordSalt = passwordSalt,
-                    Role = "Student" // 🛡️ Öğrenci yetkisi
+                    Role = "Student"
                 };
 
                 _userRepository.Add(user);
-                // Not: Repository içindeki Add metodu çalışıp SaveChanges tetiklendiğinde User.Id otomatik dolacaktır.
 
-                // 4. Student tablosuna User ID ile birlikte kaydet
                 var student = new Student
                 {
-                    UserId = user.Id, // 👈 İlişki kuruldu
+                    UserId = user.Id,
                     FirstName = studentDto.FirstName,
                     LastName = studentDto.LastName,
                     Email = studentDto.Email,
@@ -75,7 +74,6 @@ public class StudentManager : IStudentService
 
                 _studentRepository.Add(student);
 
-                // 5. İşlemlerde hiçbir hata çıkmadıysa işlemi onayla (Commit)
                 transactionScope.Complete();
 
                 return new Result(true, $"{student.FirstName} {student.LastName} başarıyla kayıt oldu.");
@@ -83,8 +81,6 @@ public class StudentManager : IStudentService
         }
         catch (Exception ex)
         {
-            // Eğer blok içinde herhangi bir yerde hata fırlatılırsa catch bloğuna düşeriz.
-            // transactionScope.Complete() çalışmadığı için, atılan User kaydı otomatik olarak geri alınır (Rollback).
             return new Result(false, $"Kayıt sırasında beklenmeyen bir hata oluştu: {ex.Message}");
         }
     }
@@ -98,9 +94,27 @@ public class StudentManager : IStudentService
         if (string.IsNullOrEmpty(studentDto.FirstName) || string.IsNullOrEmpty(studentDto.LastName))
             return new Result(false, "İsim ve Soyisim zorunludur.");
 
+       
+        if (!string.IsNullOrEmpty(studentDto.Email) && student.Email != studentDto.Email)
+        {
+            var linkedUser = _userRepository.GetById(student.UserId);
+            if (linkedUser != null)
+            {
+                var conflictingUser = _userRepository.GetByEmail(studentDto.Email);
+                if (conflictingUser != null && conflictingUser.Id != linkedUser.Id)
+                {
+                    return new Result(false, "Bu e-posta başka bir kullanıcı tarafından kullanılıyor.");
+                }
+
+                linkedUser.Email = studentDto.Email;
+                _userRepository.Update(linkedUser);
+            }
+
+            student.Email = studentDto.Email;
+        }
+
         student.FirstName = studentDto.FirstName;
         student.LastName = studentDto.LastName;
-        student.Email = studentDto.Email;
 
         _studentRepository.Update(student);
 

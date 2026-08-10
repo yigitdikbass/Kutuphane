@@ -1,11 +1,13 @@
-﻿using System.ComponentModel.DataAnnotations.Schema; // Bu kütüphaneyi eklemeyi unutma
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
-[Table("Messages")] // Veritabanındaki gerçek tablo adını buraya yazıyoruz
+namespace Core.Entities;
+
+[Table("Messages")] 
 public class Message
 {
     public int Id { get; set; }
-    public string SenderEmail { get; set; }
-    public string ReceiverEmail { get; set; }
-    public string MessageText { get; set; }
+    public string SenderEmail { get; set; } = string.Empty;
+    public string ReceiverEmail { get; set; } = string.Empty;
+    public string MessageText { get; set; } = string.Empty;
     public DateTime SendDate { get; set; }
 }

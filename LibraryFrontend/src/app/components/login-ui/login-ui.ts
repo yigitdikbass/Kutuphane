@@ -8,9 +8,9 @@ import { YButtonComponent } from '../y-button/y-button';
 @Component({
   selector: 'app-login-ui',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink,YButtonComponent],  // 🔑 YButtonComponent'i buraya ekledik
-  templateUrl: './login-ui.html',     // 🔑 HTML dosyasını buraya bağladık
-  styleUrl: './login-ui.scss'          // 🔑 Varsa stil dosyasını bağladık
+  imports: [CommonModule, FormsModule, RouterLink,YButtonComponent],  
+  templateUrl: './login-ui.html',     
+  styleUrl: './login-ui.scss'         
 })
 export class LoginUiComponent {
   @Input() credentials = { email: '', password: '' };

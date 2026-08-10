@@ -25,10 +25,7 @@ public class BookManager : IBookService
 
     public async Task<DataResult<List<BookDetailDto>>> GetAll()
     {
-        // KRİTİK: GetAwaiter().GetResult() ile senkron bekletmek yerine artık
-        // gerçek "await" kullanıyoruz — eşzamanlı çok sayıda istekte (dashboard +
-        // kitap listesi + purchase + wishlist aynı anda getBooks() çağırdığında)
-        // thread pool'un tükenip isteklerin sıraya girmesini önlüyor.
+        
         var cached = await _cacheService.GetAsync<List<BookDetailDto>>(CacheKeys.AllBooks);
         if (cached != null)
         {

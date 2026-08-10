@@ -42,7 +42,6 @@ namespace WebAPI.Services
                 EnableAutoCommit = true
             };
 
-            // Kafka consumer'ı başlatıyoruz ve topiğe abone oluyoruz
             using var consumer = new ConsumerBuilder<Ignore, string>(config).Build();
             consumer.Subscribe(_topic);
 
@@ -54,15 +53,12 @@ namespace WebAPI.Services
                     {
                         try
                         {
-                            // Kafka'dan anlık mesaj gelmesini bekliyoruz
                             var consumeResult = consumer.Consume(stoppingToken);
 
                             if (consumeResult != null && !string.IsNullOrEmpty(consumeResult.Message.Value))
                             {
-                                // Debezium'dan gelen JSON verisini parse ediyoruz
                                 var jsonObject = JObject.Parse(consumeResult.Message.Value);
-                                // "after": null geldiğinde (silme işlemi) bu bir JValue olur, JObject değil;
-                                // "as JObject" ile güvenli şekilde null'a düşürüyoruz.
+                                
                                 var afterNode = jsonObject["payload"]?["after"] as JObject;
 
                                 if (afterNode != null)
@@ -70,13 +66,12 @@ namespace WebAPI.Services
                                     string bookTitle = afterNode["Title"]?.ToString() ?? "Bilinmeyen Kitap";
                                     int stock = afterNode["Stock"]?.Value<int>() ?? 0;
 
-                                    // Stok 0 veya kritik seviyeye düştüğünde
+                                
                                     if (stock <= 0)
                                     {
                                         string message = $"[KAFKA UYARI] '{bookTitle}' adlı kitabın stoğu TÜKENDİ!";
                                         _logger.LogInformation(message);
 
-                                        // SignalR ile bağlı tüm adminlere anlık bildirimi fırlatıyoruz
                                         _hubContext.Clients.All.SendAsync("ReceiveStockAlert", message, stoppingToken);
                                     }
                                 }
@@ -88,9 +83,7 @@ namespace WebAPI.Services
                         }
                         catch (Exception ex)
                         {
-                            // KRİTİK: Yakalanmayan bir hata bu BackgroundService'i çökertip
-                            // tüm API'yi (StopHost) kapatabilir. Tek bir bozuk mesaj yüzünden
-                            // API çökmemeli, sadece o mesajı atlayıp devam ediyoruz.
+                          
                             _logger.LogError(ex, "Stok mesajı işlenirken beklenmeyen hata (atlanıyor)");
                         }
                     }

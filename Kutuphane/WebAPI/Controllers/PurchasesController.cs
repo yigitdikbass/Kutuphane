@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.RateLimiting;
 [Route("api/[controller]")]
 [ApiController]
 [EnableRateLimiting("RateLimiter")]
+[Authorize(Roles = "Admin")] 
 public class PurchasesController : ControllerBase
 {
     private readonly IPurchaseService _purchaseService;
@@ -30,12 +31,9 @@ public class PurchasesController : ControllerBase
         return result.Success ? Ok(result) : BadRequest(result);
     }
 
-    [Authorize] // Sadece giriş yapmış yetkili/kullanıcılar stok girişi yapabilsin
     [HttpPost("add")]
-    
     public async Task<IActionResult> Add(PurchaseCreateDto purchaseDto)
     {
-        // Burada Add yerine AddAsync kullanıp await eklemelisin
         var result = await _purchaseService.AddAsync(purchaseDto);
 
         if (result.Success)

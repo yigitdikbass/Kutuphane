@@ -1,5 +1,6 @@
 using Business.Abstract;
 using Core.DTOs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
@@ -34,6 +35,8 @@ public class StudentsController : ControllerBase
         return result.Success ? Ok(result) : BadRequest(result);
     }
 
+  
+    [Authorize(Roles = "Admin")]
     [HttpPut("updateStudent")]
     public IActionResult Update(StudentUpdateDto studentDto)
     {
@@ -41,6 +44,7 @@ public class StudentsController : ControllerBase
         return result.Success ? Ok(result) : BadRequest(result);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("delete/Student")]
     public IActionResult Delete(int id)
     {

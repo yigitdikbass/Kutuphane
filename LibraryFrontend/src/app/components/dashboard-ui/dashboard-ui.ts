@@ -47,9 +47,7 @@ export class DashboardUiComponent implements OnInit, OnDestroy {
 
   toggleChat() {
     this.isChatOpen = !this.isChatOpen;
-    // KRİTİK: withEventReplay() ile birlikte bazı click event'leri hydration
-    // sonrasında Angular'ın normal change detection döngüsünü tetiklemeyebiliyor.
-    // Elle detectChanges() çağırarak butonun HER ZAMAN anında açılmasını garantiliyoruz.
+    
     this.cdr.detectChanges();
   }
 

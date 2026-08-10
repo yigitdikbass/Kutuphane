@@ -38,7 +38,7 @@ public class KafkaConsumerService : BackgroundService
         };
 
         using var consumer = new ConsumerBuilder<Ignore, string>(config).Build();
-        consumer.Subscribe(_topics); // Birden fazla topiğe aynı anda abone oluyoruz
+        consumer.Subscribe(_topics); 
 
         await Task.Run(() =>
         {
@@ -57,11 +57,9 @@ public class KafkaConsumerService : BackgroundService
 
                             string op = jsonObject["payload"]?["op"]?.ToString() ?? "";
                             var afterNode = jsonObject["payload"]?["after"] as JObject;
-                            var beforeNode = jsonObject["payload"]?["before"] as JObject; // <-- Önceki veriyi de yakalıyoruz
+                            var beforeNode = jsonObject["payload"]?["before"] as JObject; 
 
-                            // Satır silindiğinde (op == "d") 'after' JSON'da null olarak gelir; bu durumda
-                            // Newtonsoft bunu JValue(null) olarak parse eder, JObject değil — bu yüzden
-                            // "as JObject" ile güvenli şekilde null'a düşürüyoruz, aksi halde indexlerken patlar.
+                            
                             if (afterNode != null || beforeNode != null)
                             {
                                 ProcessTableEvent(topic, op, afterNode, beforeNode);
@@ -74,11 +72,7 @@ public class KafkaConsumerService : BackgroundService
                     }
                     catch (Exception ex)
                     {
-                        // KRİTİK: Bu catch olmazsa, tek bir bozuk/beklenmeyen mesaj bu
-                        // BackgroundService'i çökertir ve .NET'in varsayılan davranışı
-                        // (BackgroundServiceExceptionBehavior.StopHost) TÜM API'yi kapatır.
-                        // O yüzden burada asla exception'ı dışarı sızdırmıyoruz;
-                        // sadece o mesajı atlayıp döngüye devam ediyoruz.
+                        
                         Console.WriteLine($"Audit event mesajı işlenirken beklenmeyen hata (atlanıyor): {ex.Message}");
                     }
                 }
@@ -95,7 +89,6 @@ public class KafkaConsumerService : BackgroundService
         string actionType = "";
         string details = "";
 
-        // Hangi tablodan (topic'ten) veri geldiğini ayırt ediyoruz
         if (topic.EndsWith("Books"))
         {
             string title = (afterNode?["Title"] ?? beforeNode?["Title"])?.ToString() ?? "Bilinmeyen Kitap";
@@ -184,8 +177,7 @@ public class KafkaConsumerService : BackgroundService
             details = $"Öğrenci: {studentName} ({email})";
         }
 
-        // Artık DB'ye direkt yazmıyoruz; aynı audit-events topic'ine publish ediyoruz.
-        // DB yazma işini AuditEventConsumerService (tek merkezi consumer) yapacak.
+       
         if (!string.IsNullOrEmpty(actionType))
         {
             _auditEventProducer.PublishAsync(actionType, details, "System (Kafka CDC)").GetAwaiter().GetResult();

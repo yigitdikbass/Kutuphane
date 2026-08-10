@@ -35,8 +35,6 @@ export class CategoryService {
     );
   }
 
-  // Sistemde şu an kategori ekleme/silme akışı yok. İleride eklenirse,
-  // o metotların başarılı dönüşünde bu fonksiyon çağrılıp cache temizlenmeli.
   invalidateCache(): void {
     this.cachedCategories = null;
   }

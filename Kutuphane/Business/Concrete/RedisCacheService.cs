@@ -25,8 +25,7 @@ public class RedisCacheService : ICacheService
         }
         catch (JsonException)
         {
-            // Bozuk/uyumsuz bir cache verisi varsa (ör. DTO şekli değiştiyse)
-            // uygulamayı patlatmak yerine cache'i yok sayıp DB'den okumaya devam ediyoruz.
+           
             return null;
         }
     }

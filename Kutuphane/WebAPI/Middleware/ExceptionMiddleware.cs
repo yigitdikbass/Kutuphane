@@ -22,7 +22,6 @@ public class ExceptionMiddleware
         var method = context.Request.Method;
         var path = context.Request.Path;
 
-        // İstek yollarını insan dostu Türkçe açıklamalara çeviriyoruz
         var actionDescription = GetFriendlyDescription(method, path);
 
         _logger.LogInformation("[ÖZET] 🚀 {Action} (Başladı)", actionDescription);
@@ -46,7 +45,6 @@ public class ExceptionMiddleware
         }
     }
 
-    // URL ve metoda göre anlaşılır Türkçe açıklamalar üreten yardımcı fonksiyon
     private static string GetFriendlyDescription(string method, string path)
     {
         string pathLower = path.ToString().ToLower();

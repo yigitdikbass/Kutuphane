@@ -59,12 +59,7 @@ export class StockSignalRService {
     this.hubConnection.off('ReceiveStockAlert');
     
     this.hubConnection.on('ReceiveStockAlert', (message: string) => {
-      // KRİTİK: SignalR'ın WebSocket callback'i, SSR + withEventReplay() ile
-      // birlikte bazen Angular'ın zone'unun DIŞINDA çalışıyor — bu durumda
-      // stockAlertSource.next() çağrılsa bile hiçbir component ekranını
-      // güncellemiyor (change detection tetiklenmiyor). ngZone.run() ile
-      // bunu ZORLA Angular'ın zone'una sokuyoruz, zone.js'nin otomatik
-      // patch'lemesine güvenmiyoruz.
+
       this.ngZone.run(() => {
         console.log('Canlı Stok Uyarısı Alındı:', message);
         this.stockAlertSource.next(message);

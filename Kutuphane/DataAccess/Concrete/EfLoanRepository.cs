@@ -1,6 +1,7 @@
 ﻿using Core.DTOs;
 using Core.Entities;
 using DataAccess.Abstract;
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
 namespace DataAccess.Concrete;
@@ -19,7 +20,7 @@ public class EfLoanRepository : ILoanRepository
         return _context.Loans.ToList();
     }
 
-    public Loan GetById(int id)
+    public Loan? GetById(int id)
     {
         return _context.Loans.FirstOrDefault(l => l.Id == id);
     }
@@ -42,9 +43,7 @@ public class EfLoanRepository : ILoanRepository
         _context.SaveChanges();
     }
 
-    // 🛠️ CS0535 HATASINI ÇÖZEN METOT
-    // RAM yerine doğrudan SQL üzerinde JOIN yaparak verileri çekiyoruz
-    public List<LoanDetailDto> GetLoanDetails(Expression<Func<Loan, bool>> filter = null)
+    public List<LoanDetailDto> GetLoanDetails(Expression<Func<Loan, bool>>? filter = null)
     {
         var loans = filter == null ? _context.Loans : _context.Loans.Where(filter);
 
@@ -62,9 +61,17 @@ public class EfLoanRepository : ILoanRepository
                         DueDate = loan.DueDate,
                         ReturnDate = loan.ReturnDate,
                         IsReturned = loan.ReturnDate != null,
-                        Content = book.Content // 👈 Dijital okuma içeriği buraya eklendi
+                        Content = book.Content
                     };
 
         return query.ToList();
+    }
+
+
+    public List<LoanDetailDto> GetOverdueLoansFromStoredProcedure()
+    {
+        return _context.Database
+            .SqlQueryRaw<LoanDetailDto>("EXEC sp_GetOverdueLoans")
+            .ToList();
     }
 }
